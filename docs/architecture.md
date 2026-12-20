@@ -14,6 +14,6 @@ React Router serves category pages, plant subcategories and product pages. Produ
 
 The cart context stores items in browser localStorage under `aquabila-cart`. The drawer builds a WhatsApp message from the cart. There is no server-side order processing or inventory reservation. Availability is confirmed by the shop.
 
-## Deployment
+## Hosting
 
 Vite produces static files in `dist`. Vercel rewrites routes to `index.html`. Google Sheets must be readable by the browser for live inventory to work.

@@ -8,12 +8,12 @@ Run `npm run test:watch` during development. Tests live in `tests/unit`. Shared 
 
 ## Browser tests
 
-Install Chromium with `npx playwright install chromium`, then run `npm run test:browser`. On Linux CI, use `npx playwright install --with-deps chromium`. Playwright starts Vite on port 4173. Tests live in `tests/browser` and should intercept Google Sheets requests with local fixtures.
+Install Chromium with `npx playwright install chromium`, then run `npm run test:browser`. Playwright starts Vite on port 4173. Tests live in `tests/browser` and should intercept Google Sheets requests with local fixtures.
 
 Failure traces and screenshots are written to `test-results`. Inspect a trace with `npx playwright show-trace <trace.zip>`.
 
 ## PR evidence
 
-Include the failing case and the test that now passes. For visible changes, capture before and after screenshots with the same fixture and viewport. Include desktop and mobile when layout is affected. Attach images to the PR or link a CI artifact and record the commit tested. Never use private customer data.
+Include the failing case and the test that now passes. For visible changes, capture before and after screenshots with the same fixture and viewport. Include desktop and mobile when layout is affected. Save screenshots locally and attach them to the PR when available. Record the commit tested. Never use private customer data.
 
-For logic-only changes, include test output and reproduction steps. CI runs typecheck, unit tests, build and browser tests. Lint is currently advisory because of existing errors. The roadmap makes it required once those errors are fixed.
+For logic-only changes, include test output and reproduction steps. Run `npm run check` locally to execute typecheck, tests, lint, build and browser tests. It reports every failed command and exits unsuccessfully if any fail. Existing lint errors remain tracked in the roadmap.

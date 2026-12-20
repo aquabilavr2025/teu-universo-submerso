@@ -59,12 +59,7 @@ const ProductCard = ({
 
   const currentPage = `${location.pathname}${location.search}`;
 
-  return (
-    <Link
-      to={getProductPath(href ?? "/peixes", routeId, name)}
-      state={{ from: currentPage }}
-      className="block h-full"
-    >
+  const card = (
       <Card className="group h-full cursor-pointer overflow-hidden rounded-2xl border border-border/40 bg-card shadow-card transition-smooth hover:-translate-y-1 hover:shadow-glow">
         <div className="aspect-[4/5] shrink-0 overflow-hidden bg-muted">
           <img
@@ -111,6 +106,16 @@ const ProductCard = ({
           </div>
         </CardContent>
       </Card>
+  );
+
+  if (!routeId) return card;
+  return (
+    <Link
+      to={getProductPath(href ?? "/peixes", routeId, name)}
+      state={{ from: currentPage }}
+      className="block h-full"
+    >
+      {card}
     </Link>
   );
 };

@@ -12,7 +12,9 @@ import {
   QueryClientProvider,
 } from "@tanstack/react-query";
 
-import { CartProvider } from "@/contexts/CartContext";
+import { CartProvider, useCart } from "@/contexts/CartContext";
+import { useAllProducts } from "@/hooks/useProductSearch";
+import { useEffect } from "react";
 import CartDrawer from "@/components/cart/CartDrawer";
 
 import Index from "./pages/Index";
@@ -41,6 +43,12 @@ import NotFound from "./pages/NotFound";
 const queryClient = new QueryClient();
 
 const AppShell = () => {
+  const { data: products } = useAllProducts();
+  const { migrateIds } = useCart();
+  useEffect(() => {
+    if (products) migrateIds(products);
+  }, [products, migrateIds]);
+
   return (
     <>
       <CartDrawer />

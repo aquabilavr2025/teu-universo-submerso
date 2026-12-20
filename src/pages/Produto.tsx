@@ -17,7 +17,7 @@ import { useAllProducts } from "@/hooks/useProductSearch";
 import {
   getProductCategory,
   getProductPath,
-  getProductSlug,
+  findRouteProduct,
 } from "@/lib/productRoute";
 
 const Produto = () => {
@@ -30,9 +30,7 @@ const Produto = () => {
   const categoryProducts = products.filter(
     (item) => getProductCategory(item.categoryPath) === routeCategory,
   );
-  const product =
-    categoryProducts.find((item) => item.routeId === id) ??
-    categoryProducts.find((item) => getProductSlug(item.name) === slug);
+  const product = findRouteProduct(categoryProducts, id, slug);
 
   useEffect(() => {
     if (!product) return;

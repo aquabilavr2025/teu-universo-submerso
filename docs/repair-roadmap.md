@@ -5,7 +5,7 @@ Work on one feature branch and PR at a time. Wait for the owner to merge the pre
 | PR | Feature | Status |
 | --- | --- | --- |
 | 1 | Testing and documentation foundation | Complete |
-| 2 | Permanent product IDs and migration | Pending |
+| 2 | Permanent product IDs and migration | Complete |
 | 3 | Price validation and WhatsApp quotes | Pending |
 | 4 | Cart reliability | Pending |
 | 5 | Product page loading and recovery | Pending |
@@ -23,7 +23,7 @@ Each PR includes tests, relevant documentation and validation evidence. Update t
 
 The initial production build and TypeScript check pass. ESLint reports three errors in generated UI components and the Tailwind configuration, plus warnings. Local checks report lint failures until PR 12 resolves them.
 
-The current app uses row-based product IDs and fetches global search inventory even while search is closed. These issues are scheduled above. Do not treat the current behavior as the desired contract.
+The original app used row-based product IDs and fetched global search inventory even while search was closed. Permanent ID support is now available. Search loading remains scheduled for PR 8.
 
 ## Delivery policy
 

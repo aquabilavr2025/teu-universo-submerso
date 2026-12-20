@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getProductId, getProductRouteId } from "@/lib/productRoute";
+import { assignProductIdentities } from "@/lib/productIdentity";
 
 export interface ProductItem {
   id: string;
@@ -189,14 +189,17 @@ const fetchSheetData = async (tabName: string): Promise<ProductItem[]> => {
   // Smart header detection: only skip first row if it looks like a header
   const dataRows = rows.length > 0 && isHeaderRow(rows[0]) ? rows.slice(1) : rows;
   
+  const identities = assignProductIdentities(sheetName, dataRows.map((row) => ({
+    name: sanitizeText(row[1]?.trim() || ""),
+    permanentId: row[5],
+  })));
   const items: ProductItem[] = dataRows.map((row, index) => {
     const [imageLink, name, priceStr, description, stockStr] = row;
     
     const stockVal = stockStr?.trim() ? parseInt(stockStr.trim(), 10) : null;
     
     return {
-      id: getProductId(sheetName, index),
-      routeId: getProductRouteId(index),
+      ...identities[index],
       image: convertDriveLink(imageLink?.trim() || ""),
       name: sanitizeText(name?.trim() || ""),
       price: formatPrice(priceStr?.trim() || "0"),

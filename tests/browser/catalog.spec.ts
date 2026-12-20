@@ -32,3 +32,22 @@ test("redirects an old row link to the permanent product ID", async ({ page }) =
   await expect(page.getByRole("heading", { name: "Neon" })).toBeVisible();
   await expect(page).toHaveURL(`/peixes/${id}/neon`);
 });
+
+test("redirects a permanent link after a category change", async ({ page }) => {
+  const id = "p-11111111-1111-4111-8111-111111111111";
+  await page.route("https://docs.google.com/**", async route => {
+    const sheet = new URL(route.request().url()).searchParams.get("sheet");
+    await route.fulfill({
+      status: 200,
+      contentType: "text/csv",
+      headers: { "access-control-allow-origin": "*" },
+      body: sheet === "Filtragem"
+        ? `"Imagem","Nome","Preço","Descrição","Stock","Product ID"
+"/placeholder.svg","Filtro","20","Filtro externo","1","${id}"`
+        : '"Imagem","Nome","Preço","Descrição","Stock","Product ID"',
+    });
+  });
+  await page.goto(`/peixes/${id}/filtro`);
+  await expect(page.getByRole("heading", { name: "Filtro" })).toBeVisible();
+  await expect(page).toHaveURL(`/filtragem/${id}/filtro`);
+});

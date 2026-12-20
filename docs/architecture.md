@@ -8,7 +8,7 @@ The spreadsheet columns currently contain image link, name, price, description a
 
 ## Navigation
 
-React Router serves category pages, plant subcategories and product pages. Product URLs contain a permanent sheet ID and a name slug. Until IDs are added, unique names provide temporary links. Old row-number links resolve by unique name.
+React Router serves category pages, plant subcategories and product pages. Product URLs contain a permanent product ID and a name slug. Permanent cart IDs are independent of category. Until IDs are added, unique names provide temporary links. Old row-number links resolve by unique name.
 
 ## Cart and checkout
 

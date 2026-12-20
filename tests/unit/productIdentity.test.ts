@@ -11,7 +11,8 @@ describe("product identity", () => {
     const rows = [{ name: "Neon", permanentId: first }, { name: "Betta", permanentId: second }];
     const original = assignProductIdentities("peixes", rows);
     expect(assignProductIdentities("peixes", [...rows].reverse())).toEqual([...original].reverse());
-    expect(original[0]).toEqual({ id: `peixes:${first}`, routeId: first });
+    expect(original[0]).toEqual({ id: first, routeId: first });
+    expect(assignProductIdentities("outros", rows)[0]).toEqual(original[0]);
   });
 
   it("uses unique names for missing or duplicate IDs and disables ambiguous names", () => {
@@ -36,11 +37,15 @@ describe("product identity", () => {
 
   it("migrates only uniquely matching legacy cart entries in the same category", () => {
     const cart = [{ id: "peixes-1", name: "Neon", price: "2€", priceValue: 2, image: "", quantity: 2 }];
-    const products = [{ id: `peixes:${first}`, name: "Neon" }];
-    expect(migrateCartIds(cart, products)[0].id).toBe(`peixes:${first}`);
-    expect(migrateCartIds(cart, [...products, { id: `peixes:${second}`, name: "Neon" }])).toEqual(cart);
-    expect(migrateCartIds(cart, [{ id: `plantas:${first}`, name: "Neon" }])).toEqual(cart);
-    expect(migrateCartIds([{ ...cart[0], id: "peixes:n-neon" }], products)[0].id).toBe(`peixes:${first}`);
+    const products = [{ id: first, name: "Neon", category: "Peixes" }];
+    expect(migrateCartIds(cart, products)[0].id).toBe(first);
+    expect(migrateCartIds(cart, [...products, { id: second, name: "Neon", category: "Peixes" }])).toEqual(cart);
+    expect(migrateCartIds(cart, [{ id: first, name: "Neon", category: "Plantas" }])).toEqual(cart);
+    expect(migrateCartIds([{ ...cart[0], id: "peixes:n-neon" }], products)[0].id).toBe(first);
+    expect(migrateCartIds([{ ...cart[0], id: `peixes:${first}` }], products)[0].id).toBe(first);
+    expect(migrateCartIds([{ ...cart[0], id: `peixes:${first}` }], [
+      { id: first, name: "Neon", category: "Outros" },
+    ])[0].id).toBe(first);
     expect(cart[0].id).toBe("peixes-1");
   });
 });

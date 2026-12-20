@@ -1,19 +1,27 @@
 import type { CartItem } from "@/contexts/CartContext";
+import { isPermanentProductId } from "./productIdentity";
+import { slugify } from "./slug";
 
-type CatalogIdentity = { id: string; name: string };
+type CatalogIdentity = { id: string; name: string; category: string };
 
-/** A row-number cart entry is safe to migrate only when its category and name match once. */
+/** Migrate old IDs only when the catalog identifies one product. */
 export function migrateCartIds(items: CartItem[], products: CatalogIdentity[]): CartItem[] {
   let changed = false;
   const migrated: CartItem[] = [];
   for (const item of items) {
+    const scoped = /^([^:]+):(.+)$/.exec(item.id);
     const legacy = /^(.*)-\d+$/.exec(item.id);
-    const temporary = /^([^:]+):n-/.exec(item.id);
-    const category = temporary?.[1] ?? (legacy && !item.id.includes(":") ? legacy[1] : null);
-    const matches = category
-      ? products.filter((product) =>
-          product.id.startsWith(`${category}:`) && product.name === item.name)
-      : [];
+    let matches: CatalogIdentity[] = [];
+    if (scoped && isPermanentProductId(scoped[2])) {
+      matches = products.filter((product) => product.id === scoped[2].toLowerCase());
+    } else {
+      const category = scoped?.[2].startsWith("n-") ? scoped[1]
+        : !scoped && legacy ? legacy[1] : null;
+      if (category) {
+        matches = products.filter((product) =>
+          slugify(product.category) === category && product.name === item.name);
+      }
+    }
     const id = matches.length === 1 ? matches[0].id : item.id;
     if (id !== item.id) changed = true;
     const existing = migrated.find((entry) => entry.id === id);

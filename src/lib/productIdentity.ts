@@ -25,6 +25,9 @@ export function assignProductIdentities(
     const routeId = isPermanentProductId(permanentId) && ids.get(permanentId) === 1
       ? permanentId
       : name && names.get(name) === 1 ? `n-${name}` : "";
-    return { routeId, id: routeId ? `${slugify(sheetName)}:${routeId}` : "" };
+    const id = isPermanentProductId(routeId)
+      ? routeId
+      : routeId ? `${slugify(sheetName)}:${routeId}` : "";
+    return { routeId, id };
   });
 }

@@ -17,7 +17,7 @@ interface CartContextType {
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
-  migrateIds: (products: { id: string; name: string }[]) => void;
+  migrateIds: (products: { id: string; name: string; category: string }[]) => void;
   totalItems: number;
   totalPrice: number;
   isOpen: boolean;
@@ -78,7 +78,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     );
   };
 
-  const migrateIds = useCallback((products: { id: string; name: string }[]) => {
+  const migrateIds = useCallback((products: { id: string; name: string; category: string }[]) => {
     setItems((previous) => migrateCartIds(previous, products));
   }, []);
 

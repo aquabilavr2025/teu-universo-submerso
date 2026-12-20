@@ -1,0 +1,30 @@
+# Repair roadmap
+
+Work on one feature branch and PR at a time. Wait for the owner to merge the previous PR. With a clean working tree, run `git fetch origin`, `git switch main`, and `git pull --ff-only origin main`. Then run `git switch -c codex/<feature>` before implementation. Stop if the update fails; preserve local work. Never merge automatically.
+
+| PR | Feature | Status |
+| --- | --- | --- |
+| 1 | Testing and documentation foundation | Complete |
+| 2 | Permanent product IDs and migration | Pending |
+| 3 | Price validation and WhatsApp quotes | Pending |
+| 4 | Cart reliability | Pending |
+| 5 | Product page loading and recovery | Pending |
+| 6 | Shared spreadsheet parsing | Pending |
+| 7 | Stock consistency | Pending |
+| 8 | Search performance and partial failures | Pending |
+| 9 | Shared category definitions | Pending |
+| 10 | Empty UI and unused props | Pending |
+| 11 | Dead code and dependencies | Pending |
+| 12 | Quality checks and delivery | Pending |
+
+Each PR includes tests, relevant documentation and validation evidence. Update this table as work lands. Split independently reviewable fixes when needed.
+
+## Baseline
+
+The initial production build and TypeScript check pass. ESLint reports three errors in generated UI components and the Tailwind configuration, plus warnings. Local checks report lint failures until PR 12 resolves them.
+
+The current app uses row-based product IDs and fetches global search inventory even while search is closed. These issues are scheduled above. Do not treat the current behavior as the desired contract.
+
+## Delivery policy
+
+Run checks and collect evidence locally. GitHub is used for branch management and pull requests only. No repository workflows or pipelines are required.

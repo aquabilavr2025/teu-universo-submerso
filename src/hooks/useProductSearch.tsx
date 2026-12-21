@@ -80,8 +80,8 @@ const catalogOptions = {
   retry: 1,
 };
 
-export const useProductCatalog = () => useQuery(catalogOptions);
+export const useProductCatalog = (enabled = true) => useQuery({ ...catalogOptions, enabled });
 const selectProducts = (catalog: Awaited<ReturnType<typeof fetchAllProducts>>) => catalog.products;
-export const useAllProducts = () => useQuery({ ...catalogOptions, select: selectProducts });
+export const useAllProducts = (enabled = true) => useQuery({ ...catalogOptions, select: selectProducts, enabled });
 
 export const SEARCH_CATEGORIES = CATEGORIES.map(c => c.label);

@@ -2,7 +2,9 @@
 
 ## Data flow
 
-The browser reads public Google Sheets CSV exports. Category pages and search use the shared inventory parser in `src/lib/spreadsheet.ts`. Search fetches all configured categories. The homepage uses the same CSV reader for its separate image sheet. TanStack Query caches results in the browser.
+The browser reads public Google Sheets CSV exports. Category pages and search use the shared inventory parser in `src/lib/spreadsheet.ts`. Search fetches all configured categories when opened. Product pages and saved carts also use the shared catalog. The homepage uses the same CSV reader for its separate image sheet. TanStack Query caches results in the browser.
+
+Search displays available results with a warning and retry when some categories fail. If all categories fail, it shows a retry message.
 
 The spreadsheet columns currently contain image link, name, price, description and stock flag. See [Google Sheets](google-sheets.md) for the contract and planned changes.
 

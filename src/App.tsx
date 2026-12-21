@@ -43,11 +43,11 @@ import NotFound from "./pages/NotFound";
 const queryClient = new QueryClient();
 
 const AppShell = () => {
-  const { data: products } = useAllProducts();
-  const { syncProducts } = useCart();
+  const { items, syncProducts } = useCart();
+  const { data: products } = useAllProducts(items.length > 0);
   useEffect(() => {
     if (products) syncProducts(products);
-  }, [products, syncProducts]);
+  }, [items, products, syncProducts]);
 
   return (
     <>

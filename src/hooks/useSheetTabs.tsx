@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { SHEET_ID } from "@/hooks/useGoogleSheet";
+import { SHEET_ID } from "@/lib/spreadsheet";
 import { slugify, titleize } from "@/lib/slug";
 
 export interface SheetTab {

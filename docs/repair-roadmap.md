@@ -10,13 +10,14 @@ Work on one feature branch and PR at a time. Wait for the owner to merge the pre
 | 4 | Cart reliability | Complete |
 | 5 | Product page loading and recovery | Complete |
 | 6 | Shared spreadsheet parsing | Complete |
-| 7 | Stock consistency | Ready for review |
-| 8 | Search performance and partial failures | Pending |
+| 7 | Stock consistency | Complete |
+| 8 | Search performance and partial failures | Ready for review |
 | 9 | Shared category definitions | Pending |
 | 10 | Empty UI and unused props | Pending |
 | 11 | Dead code and dependencies | Pending |
 | 12 | Quality checks and delivery | Pending |
 | 13 | Full frontend and user experience review | Pending |
+| 14 | Smart loading and performance | Pending |
 
 Each PR includes tests, relevant documentation and validation evidence. Update this table as work lands. Split independently reviewable fixes when needed.
 
@@ -24,7 +25,7 @@ Each PR includes tests, relevant documentation and validation evidence. Update t
 
 The initial production build and TypeScript check pass. ESLint reports three errors in generated UI components and the Tailwind configuration, plus warnings. Local checks report lint failures until PR 12 resolves them.
 
-The original app used row-based product IDs and fetched global search inventory even while search was closed. Permanent ID support is now available. Search loading remains scheduled for PR 8.
+The original app used row-based product IDs and fetched global search inventory even while search was closed. Permanent ID support is now available. Search loads on demand.
 
 ## Delivery policy
 
@@ -35,3 +36,9 @@ Run checks and collect evidence locally. GitHub is used for branch management an
 After the preceding repairs, use Ponytail Review to review the entire frontend and Impeccable to assess UX/UI, accessibility, colors, contrast, typography, navigation, touch targets, motion and loading and error states. Prioritize smartphones and also validate desktop layouts.
 
 Create five distinct local visual prototypes and capture smartphone and desktop screenshots for each. Include a conservative refinement of the current design to show what could change while preserving its identity. Present the findings and options to the owner before implementing any redesign.
+
+## Smart loading and performance (PR 14)
+
+Brainstorm this together after the earlier repairs. Explore time-limited catalog caching across reloads, background refresh, lazy page and image loading, selective prefetching, and clear offline or stale-data messages. Consider how to refresh prices and availability before ordering.
+
+Measure current and proposed loading times on smartphone and desktop connections. Agree on the design and scope before implementation.

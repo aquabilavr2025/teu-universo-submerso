@@ -16,6 +16,7 @@ Work on one feature branch and PR at a time. Wait for the owner to merge the pre
 | 10 | Empty UI and unused props | Pending |
 | 11 | Dead code and dependencies | Pending |
 | 12 | Quality checks and delivery | Pending |
+| 13 | Full frontend and user experience review | Pending |
 
 Each PR includes tests, relevant documentation and validation evidence. Update this table as work lands. Split independently reviewable fixes when needed.
 
@@ -28,3 +29,9 @@ The original app used row-based product IDs and fetched global search inventory 
 ## Delivery policy
 
 Run checks and collect evidence locally. GitHub is used for branch management and pull requests only. No repository workflows or pipelines are required.
+
+## Final frontend review (PR 13)
+
+After the preceding repairs, use Ponytail Review to review the entire frontend and Impeccable to assess UX/UI, accessibility, colors, contrast, typography, navigation, touch targets, motion and loading and error states. Prioritize smartphones and also validate desktop layouts.
+
+Create five distinct local visual prototypes and capture smartphone and desktop screenshots for each. Include a conservative refinement of the current design to show what could change while preserving its identity. Present the findings and options to the owner before implementing any redesign.

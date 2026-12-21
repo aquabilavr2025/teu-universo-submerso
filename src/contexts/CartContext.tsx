@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef, ReactNode } from "react";
 
 import { migrateCartIds } from "@/lib/migrateCartIds";
 import { cartTotalCents, restoreCartPrices } from "@/lib/cartPrices";
@@ -32,6 +32,19 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 
 const CART_STORAGE_KEY = "aquabila-cart";
 
+function refreshCart(previous: CartItem[], products: CatalogProduct[]): CartItem[] {
+  const byId = new Map(products.map((product) => [product.id, product]));
+  const migrated = migrateCartIds(previous, products);
+  let changed = false;
+  const refreshed = migrated.map((item) => {
+    const product = byId.get(item.id);
+    if (!product || product.priceCents === item.priceCents) return item;
+    changed = true;
+    return { ...item, priceCents: product.priceCents, price: formatPriceCents(product.priceCents) };
+  });
+  return changed ? refreshed : migrated;
+}
+
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [items, setItems] = useState<CartItem[]>(() => {
     try {
@@ -41,10 +54,37 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     }
   });
   const [isOpen, setIsOpen] = useState(false);
+  const catalog = useRef<CatalogProduct[] | null>(null);
+  const receivedCart = useRef<string | null>(null);
+
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== CART_STORAGE_KEY && event.key !== null) return;
+      try {
+        if (event.storageArea !== localStorage) return;
+        // Read the latest value in case several changes arrived together.
+        const saved = restoreCartPrices(JSON.parse(localStorage.getItem(CART_STORAGE_KEY) ?? "[]"));
+        const next = catalog.current ? refreshCart(saved, catalog.current) : saved;
+        // Do not write a received cart back to other tabs with different catalog prices.
+        receivedCart.current = JSON.stringify(next);
+        setItems(next);
+      } catch {
+        // Ignore invalid data from another tab.
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
 
   useEffect(() => {
     try {
-      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+      const serialized = JSON.stringify(items);
+      if (receivedCart.current === serialized) {
+        receivedCart.current = null;
+        return;
+      }
+      receivedCart.current = null;
+      localStorage.setItem(CART_STORAGE_KEY, serialized);
     } catch {
       // The cart remains usable in memory if browser storage is unavailable.
     }
@@ -54,6 +94,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     setItems((prev) => {
       const existing = prev.find((item) => item.id === newItem.id);
       if (existing) {
+        if (!Number.isSafeInteger(existing.quantity + 1)) return prev;
         return prev.map((item) =>
           item.id === newItem.id
             ? { ...item, price: newItem.price, priceCents: newItem.priceCents, quantity: item.quantity + 1 }
@@ -70,6 +111,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const updateQuantity = (id: string, quantity: number) => {
+    if (!Number.isSafeInteger(quantity)) return;
     if (quantity < 1) {
       removeItem(id);
       return;
@@ -80,18 +122,8 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const syncProducts = useCallback((products: CatalogProduct[]) => {
-    setItems((previous) => {
-      const byId = new Map(products.map((product) => [product.id, product]));
-      const migrated = migrateCartIds(previous, products);
-      let changed = false;
-      const refreshed = migrated.map((item) => {
-        const product = byId.get(item.id);
-        if (!product || product.priceCents === item.priceCents) return item;
-        changed = true;
-        return { ...item, priceCents: product.priceCents, price: formatPriceCents(product.priceCents) };
-      });
-      return changed ? refreshed : migrated;
-    });
+    catalog.current = products;
+    setItems((previous) => refreshCart(previous, products));
   }, []);
 
   const clearCart = () => {

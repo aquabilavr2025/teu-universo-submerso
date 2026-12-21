@@ -38,6 +38,62 @@ describe("cart baseline", () => {
   });
 });
 
+describe("cart reliability", () => {
+  it("does not broadcast a received cart with locally refreshed prices", () => {
+    function SyncCatalog() {
+      const { syncProducts, totalCents } = useCart();
+      return <>
+        <button onClick={() => syncProducts([{ ...product, category: "Peixes", priceCents: 300 }])}>Sync</button>
+        <output>{totalCents}</output>
+      </>;
+    }
+    render(<CartProvider><SyncCatalog /></CartProvider>);
+    fireEvent.click(screen.getByText("Sync"));
+    const saved = JSON.stringify([{ ...product, quantity: 1 }]);
+    localStorage.setItem("aquabila-cart", saved);
+    fireEvent(window, new StorageEvent("storage", {
+      key: "aquabila-cart", newValue: saved, storageArea: localStorage,
+    }));
+    expect(screen.getByText("300")).toBeInTheDocument();
+    expect(localStorage.getItem("aquabila-cart")).toBe(saved);
+  });
+
+  it("receives changes and clears from another tab", () => {
+    render(<CartProvider><CartProbe /></CartProvider>);
+    const saved = JSON.stringify([{ ...product, quantity: 3 }]);
+    localStorage.setItem("aquabila-cart", saved);
+    fireEvent(window, new StorageEvent("storage", {
+      key: "aquabila-cart", newValue: saved, storageArea: localStorage,
+    }));
+    expect(screen.getByText("3 items / 6 euros")).toBeInTheDocument();
+    localStorage.removeItem("aquabila-cart");
+    fireEvent(window, new StorageEvent("storage", {
+      key: "aquabila-cart", newValue: null, storageArea: localStorage,
+    }));
+    expect(screen.getByText("0 items / 0 euros")).toBeInTheDocument();
+  });
+
+  it("ignores invalid quantities and removes an item at zero", () => {
+    function ChangeQuantity() {
+      const { addItem, updateQuantity, totalItems } = useCart();
+      return <>
+        <button onClick={() => addItem(product)}>Add</button>
+        <button onClick={() => updateQuantity(product.id, NaN)}>Invalid</button>
+        <button onClick={() => updateQuantity(product.id, 1.5)}>Fraction</button>
+        <button onClick={() => updateQuantity(product.id, 0)}>Zero</button>
+        <output>{totalItems}</output>
+      </>;
+    }
+    render(<CartProvider><ChangeQuantity /></CartProvider>);
+    fireEvent.click(screen.getByText("Add"));
+    fireEvent.click(screen.getByText("Invalid"));
+    fireEvent.click(screen.getByText("Fraction"));
+    expect(screen.getByText("1")).toBeInTheDocument();
+    fireEvent.click(screen.getByText("Zero"));
+    expect(screen.getByText("0")).toBeInTheDocument();
+  });
+});
+
 describe("current cart prices", () => {
   it("uses the current price when adding the same product again", () => {
     function AddChangedPrice() {

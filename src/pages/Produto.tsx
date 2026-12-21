@@ -14,10 +14,11 @@ import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
 import { parseDescriptionBullets } from "@/lib/utils";
 import { useAllProducts } from "@/hooks/useProductSearch";
+import { isPermanentProductId } from "@/lib/productIdentity";
 import {
   getProductCategory,
   getProductPath,
-  getProductSlug,
+  findRouteProduct,
 } from "@/lib/productRoute";
 
 const Produto = () => {
@@ -30,9 +31,12 @@ const Produto = () => {
   const categoryProducts = products.filter(
     (item) => getProductCategory(item.categoryPath) === routeCategory,
   );
-  const product =
-    categoryProducts.find((item) => item.routeId === id) ??
-    categoryProducts.find((item) => getProductSlug(item.name) === slug);
+  const movedProducts = id && isPermanentProductId(id)
+    ? products.filter((item) => item.routeId === id)
+    : [];
+  const product = movedProducts.length === 1
+    ? movedProducts[0]
+    : findRouteProduct(categoryProducts, id, slug);
 
   useEffect(() => {
     if (!product) return;

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { isHeaderRow, type ProductItem } from "./useGoogleSheet";
-import { getProductId, getProductRouteId } from "@/lib/productRoute";
+import { assignProductIdentities } from "@/lib/productIdentity";
 
 const SHEET_ID = "1hyIToXk4yncsHUfQdokrKWk1QYdWwTvIVwfegJVA1xU";
 
@@ -197,14 +197,17 @@ const fetchAllProducts = async (): Promise<SearchableProduct[]> => {
       const hasHeader = rows.length > 0 && isHeaderRow(rows[0]);
       const dataRows = hasHeader ? rows.slice(1) : rows;
       
+      const identities = assignProductIdentities(category.key, dataRows.map((row) => ({
+        name: sanitizeText(row[1]?.trim() || ""),
+        permanentId: row[5],
+      })));
       return dataRows.map((row, index) => {
         const [imageLink, name, priceStr, description, stockStr] = row;
         const formattedPrice = formatPrice(priceStr?.trim() || "0");
         const stockVal = stockStr?.trim() ? parseInt(stockStr.trim(), 10) : null;
         
         return {
-          id: getProductId(category.key, index),
-          routeId: getProductRouteId(index),
+          ...identities[index],
           image: convertDriveLink(imageLink?.trim() || ""),
           name: sanitizeText(name?.trim() || ""),
           price: formattedPrice,
@@ -218,6 +221,7 @@ const fetchAllProducts = async (): Promise<SearchableProduct[]> => {
           const name = item.name.trim();
             //Validação que checka se os nomes são apenas números ou símbolos
           return (
+            item.routeId !== "" &&
             name.length >= 2 &&
             /[\p{L}\p{N}]/u.test(name) &&
             !/^[\d\s€$.,;"']+$/.test(name) &&

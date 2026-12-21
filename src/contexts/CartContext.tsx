@@ -1,4 +1,6 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from "react";
+
+import { migrateCartIds } from "@/lib/migrateCartIds";
 
 export interface CartItem {
   id: string;
@@ -15,6 +17,7 @@ interface CartContextType {
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
+  migrateIds: (products: { id: string; name: string; category: string }[]) => void;
   totalItems: number;
   totalPrice: number;
   isOpen: boolean;
@@ -75,6 +78,10 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     );
   };
 
+  const migrateIds = useCallback((products: { id: string; name: string; category: string }[]) => {
+    setItems((previous) => migrateCartIds(previous, products));
+  }, []);
+
   const clearCart = () => {
     setItems([]);
   };
@@ -93,6 +100,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
         removeItem,
         updateQuantity,
         clearCart,
+        migrateIds,
         totalItems,
         totalPrice,
         isOpen,

@@ -2,7 +2,7 @@
 
 ## Data flow
 
-The browser reads public Google Sheets CSV exports. The catalog hook maps rows to products. A separate search hook currently repeats some parsing and fetches all configured categories. The homepage has a separate image sheet. TanStack Query caches results in the browser.
+The browser reads public Google Sheets CSV exports. Category pages and search use the shared inventory parser in `src/lib/spreadsheet.ts`. Search fetches all configured categories. The homepage uses the same CSV reader for its separate image sheet. TanStack Query caches results in the browser.
 
 The spreadsheet columns currently contain image link, name, price, description and stock flag. See [Google Sheets](google-sheets.md) for the contract and planned changes.
 

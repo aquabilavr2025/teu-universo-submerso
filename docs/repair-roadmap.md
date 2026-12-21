@@ -8,8 +8,8 @@ Work on one feature branch and PR at a time. Wait for the owner to merge the pre
 | 2 | Permanent product IDs and migration | Complete |
 | 3 | Price validation and WhatsApp quotes | Complete |
 | 4 | Cart reliability | Complete |
-| 5 | Product page loading and recovery | Ready for review |
-| 6 | Shared spreadsheet parsing | Pending |
+| 5 | Product page loading and recovery | Complete |
+| 6 | Shared spreadsheet parsing | Ready for review |
 | 7 | Stock consistency | Pending |
 | 8 | Search performance and partial failures | Pending |
 | 9 | Shared category definitions | Pending |

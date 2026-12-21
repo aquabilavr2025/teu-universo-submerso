@@ -16,6 +16,8 @@ Missing stock is unknown. The homepage image tab, `Fotos Página Inicial`, uses 
 
 CSV is exported directly to the browser. Do not put private information in these sheets.
 
+The shared CSV reader supports quoted commas, escaped quotes and multiline fields. Inventory headers are optional. A first product row is retained even when its image URL contains words such as “image”. Descriptions preserve line breaks from CSV or HTML line breaks.
+
 ## Permanent product IDs
 
 Column F is `Product ID`. Use a lowercase `p-` prefix followed by a version 4 UUID, such as `p-11111111-1111-4111-8111-111111111111`. IDs must be unique across the entire workbook and must never change when rows move or names change. Never reuse an ID for a different product.

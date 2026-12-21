@@ -1,78 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
+import { convertDriveLink, parseCSV, SHEET_ID } from "@/lib/spreadsheet";
 
 export interface HomepageImage {
   label: string;
   imageUrl: string;
 }
 
-const SHEET_ID = "1hyIToXk4yncsHUfQdokrKWk1QYdWwTvIVwfegJVA1xU";
 const SHEET_NAME = "Fotos Página Inicial";
-
-// Convert Google Drive share links to thumbnail URLs
-const convertDriveLink = (driveLink: string): string => {
-  if (!driveLink) return "";
-  
-  // Handle direct thumbnail URLs
-  if (driveLink.includes("thumbnail?id=")) {
-    return driveLink;
-  }
-  
-  // Handle /file/d/ format
-  const fileMatch = driveLink.match(/\/d\/([a-zA-Z0-9_-]+)/);
-  if (fileMatch) {
-    return `https://drive.google.com/thumbnail?id=${fileMatch[1]}&sz=w1200`;
-  }
-  
-  // Handle id= parameter format
-  const idMatch = driveLink.match(/id=([a-zA-Z0-9_-]+)/);
-  if (idMatch) {
-    return `https://drive.google.com/thumbnail?id=${idMatch[1]}&sz=w1200`;
-  }
-  
-  // Handle open?id= format
-  const openMatch = driveLink.match(/open\?id=([a-zA-Z0-9_-]+)/);
-  if (openMatch) {
-    return `https://drive.google.com/thumbnail?id=${openMatch[1]}&sz=w1200`;
-  }
-  
-  return driveLink;
-};
-
-// Simple CSV parser that handles quoted fields
-const parseCSV = (csv: string): string[][] => {
-  const rows: string[][] = [];
-  const lines = csv.split(/\r?\n/);
-  
-  for (const line of lines) {
-    if (!line.trim()) continue;
-    
-    const row: string[] = [];
-    let current = "";
-    let inQuotes = false;
-    
-    for (let i = 0; i < line.length; i++) {
-      const char = line[i];
-      
-      if (char === '"') {
-        if (inQuotes && line[i + 1] === '"') {
-          current += '"';
-          i++;
-        } else {
-          inQuotes = !inQuotes;
-        }
-      } else if (char === "," && !inQuotes) {
-        row.push(current);
-        current = "";
-      } else {
-        current += char;
-      }
-    }
-    row.push(current);
-    rows.push(row);
-  }
-  
-  return rows;
-};
 
 // Image label mapping (lowercase for matching)
 const IMAGE_LABELS = {
@@ -136,7 +70,7 @@ const fetchHomepageImages = async (): Promise<Record<ImageKey, string>> => {
     const imageKey = IMAGE_LABELS[normalizedLabel as keyof typeof IMAGE_LABELS];
     
     if (imageKey) {
-      images[imageKey] = convertDriveLink(imageUrl.trim());
+      images[imageKey] = convertDriveLink(imageUrl.trim(), 1200);
       console.log(`Mapped ${label} -> ${imageKey}:`, images[imageKey]);
     }
   }

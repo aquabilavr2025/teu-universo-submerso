@@ -1,10 +1,9 @@
-import { Minus, Plus, ShoppingCart, Trash2, X } from "lucide-react";
+import { Minus, Plus, ShoppingCart, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
   SheetDescription,
-  SheetFooter,
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
@@ -69,12 +68,12 @@ const CartDrawer = () => {
                 {items.map((item) => (
                   <div
                     key={item.id}
-                    className="flex gap-4 p-3 bg-secondary/30 rounded-xl animate-fade-in"
+                    className="flex gap-2 p-2 sm:gap-4 sm:p-3 bg-secondary/30 rounded-xl animate-fade-in"
                   >
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="w-20 h-20 object-cover rounded-lg"
+                      className="w-12 h-12 shrink-0 sm:w-20 sm:h-20 object-cover rounded-lg"
                     />
                     <div className="flex-1 min-w-0">
                       <h4 className="font-medium text-foreground line-clamp-1">
@@ -83,24 +82,26 @@ const CartDrawer = () => {
                       <p className="text-primary font-semibold mt-1">
                         {item.price}
                       </p>
-                      <div className="flex items-center gap-2 mt-2">
+                      <div className="flex items-center gap-1 mt-2 sm:gap-2">
                         <Button
                           variant="outline"
                           size="icon"
-                          className="h-8 w-8 rounded-full"
+                          aria-label={`Diminuir quantidade de ${item.name}`}
+                          className="h-11 w-11 shrink-0 rounded-full"
                           onClick={() =>
                             updateQuantity(item.id, item.quantity - 1)
                           }
                         >
                           <Minus className="w-3 h-3" />
                         </Button>
-                        <span className="w-8 text-center font-medium">
+                        <span className="w-6 text-center font-medium">
                           {item.quantity}
                         </span>
                         <Button
                           variant="outline"
                           size="icon"
-                          className="h-8 w-8 rounded-full"
+                          aria-label={`Aumentar quantidade de ${item.name}`}
+                          className="h-11 w-11 shrink-0 rounded-full"
                           onClick={() =>
                             updateQuantity(item.id, item.quantity + 1)
                           }
@@ -110,7 +111,8 @@ const CartDrawer = () => {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="h-8 w-8 rounded-full ml-auto text-destructive hover:text-destructive hover:bg-destructive/10"
+                          aria-label={`Remover ${item.name}`}
+                          className="h-11 w-11 shrink-0 rounded-full ml-auto text-destructive hover:text-destructive hover:bg-destructive/10"
                           onClick={() => removeItem(item.id)}
                         >
                           <Trash2 className="w-4 h-4" />

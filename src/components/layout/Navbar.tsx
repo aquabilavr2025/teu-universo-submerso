@@ -127,7 +127,8 @@ const Navbar = () => {
             <Button
               variant="ghost"
               size="icon"
-              className="relative"
+              aria-label="Abrir carrinho"
+              className="relative h-11 w-11"
               onClick={() => setCartOpen(true)}
             >
               <ShoppingCart className="w-5 h-5" />

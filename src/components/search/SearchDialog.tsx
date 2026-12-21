@@ -108,11 +108,11 @@ export const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
     if (invalidRange) return [];
 
     if (minimum !== null) {
-      results = results.filter(product => product.priceValue >= minimum);
+      results = results.filter(product => product.priceCents !== null && product.priceCents >= Math.round(minimum * 100));
     }
 
     if (maximum !== null) {
-      results = results.filter(product => product.priceValue <= maximum);
+      results = results.filter(product => product.priceCents !== null && product.priceCents <= Math.round(maximum * 100));
     }
 
     return results;
@@ -147,7 +147,7 @@ export const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
       id: product.id,
       name: product.name,
       price: product.price,
-      priceValue: product.priceValue,
+      priceCents: product.priceCents,
       image: product.image,
     });
   }, [addItem]);

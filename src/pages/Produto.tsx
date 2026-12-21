@@ -72,7 +72,7 @@ const Produto = () => {
       id: product.id,
       name: product.name,
       price: product.price,
-      priceValue: product.priceValue,
+      priceCents: product.priceCents,
       image: product.image,
     });
     toast.success(`${product.name} adicionado ao carrinho!`, { duration: 2000 });

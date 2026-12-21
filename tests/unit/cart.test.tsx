@@ -6,17 +6,17 @@ const product = {
   id: "peixes-1",
   name: "Neon",
   price: "2€",
-  priceValue: 2,
+  priceCents: 200,
   image: "/placeholder.svg",
 };
 
 function CartProbe() {
-  const { addItem, removeItem, totalItems, totalPrice } = useCart();
+  const { addItem, removeItem, totalItems, totalCents } = useCart();
   return (
     <>
       <button onClick={() => addItem(product)}>Add</button>
       <button onClick={() => removeItem(product.id)}>Remove</button>
-      <output>{totalItems} items / {totalPrice} euros</output>
+      <output>{totalItems} items / {totalCents === null ? "unknown" : totalCents / 100} euros</output>
     </>
   );
 }

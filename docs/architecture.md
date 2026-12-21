@@ -12,7 +12,7 @@ React Router serves category pages, plant subcategories and product pages. Produ
 
 ## Cart and checkout
 
-The cart context stores items in browser localStorage under `aquabila-cart`. The drawer builds a WhatsApp message from the cart. There is no server-side order processing or inventory reservation. Availability is confirmed by the shop.
+The cart context stores items in browser localStorage under `aquabila-cart`. Prices are stored in cents, with null for unknown prices. The drawer builds a WhatsApp order when all prices are known and a quote request without a total otherwise. There is no server-side order processing or inventory reservation. Availability is confirmed by the shop.
 
 ## Hosting
 

@@ -22,11 +22,6 @@ interface ProductDetailModalProps {
   showWhatsAppButton?: boolean;
 }
 
-const parsePriceToNumber = (price: string): number => {
-  const cleanPrice = price.replace("€", "").replace(",", ".").trim();
-  return parseFloat(cleanPrice) || 0;
-};
-
 const ProductDetailModal = ({
   product,
   open,
@@ -43,7 +38,7 @@ const ProductDetailModal = ({
       id: product.id,
       name: product.name,
       price: product.price,
-      priceValue: parsePriceToNumber(product.price),
+      priceCents: product.priceCents,
       image: product.image,
     });
     toast.success(`${product.name} adicionado ao carrinho!`, { duration: 2000 });

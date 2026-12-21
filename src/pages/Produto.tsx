@@ -13,7 +13,7 @@ import { ShoppingCart, Package, ArrowLeft } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
 import { parseDescriptionBullets } from "@/lib/utils";
-import { useAllProducts } from "@/hooks/useProductSearch";
+import { useProductCatalog } from "@/hooks/useProductSearch";
 import { isPermanentProductId } from "@/lib/productIdentity";
 import {
   getProductCategory,
@@ -26,7 +26,8 @@ const Produto = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { addItem } = useCart();
-  const { data: products = [], isLoading, isError } = useAllProducts();
+  const { data, isLoading, isError, isFetching, refetch } = useProductCatalog();
+  const products = data?.products ?? [];
   const routeCategory = [category, subcategory].filter(Boolean).join("/");
   const categoryProducts = products.filter(
     (item) => getProductCategory(item.categoryPath) === routeCategory,
@@ -88,7 +89,27 @@ const Produto = () => {
     );
   }
 
-  if (isError || !product) {
+  if (!product && (isError || data?.failedCategories.length)) {
+    return (
+      <Layout>
+        <div className="container mx-auto px-4 py-24 text-center">
+          <p role="alert" className="text-muted-foreground">
+            Não foi possível confirmar o produto. Verifique a ligação e tente novamente.
+          </p>
+          <div className="mt-4 flex flex-wrap justify-center gap-3">
+            <Button className="min-h-11" disabled={isFetching} onClick={() => void refetch()}>
+              {isFetching ? "A tentar novamente..." : "Tentar novamente"}
+            </Button>
+            <Button variant="outline" className="min-h-11" onClick={handleBack}>
+              <ArrowLeft className="w-4 h-4 mr-2" /> Voltar
+            </Button>
+          </div>
+        </div>
+      </Layout>
+    );
+  }
+
+  if (!product) {
     return (
       <Layout>
         <div className="container mx-auto px-4 py-24 text-center">
@@ -109,6 +130,14 @@ const Produto = () => {
   return (
     <Layout>
       <div className="container mx-auto px-4 py-12 max-w-6xl">
+        {isError && (
+          <div role="alert" className="mb-4 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+            Não foi possível atualizar o catálogo. Os dados apresentados podem estar desatualizados.
+            <Button variant="outline" className="min-h-11" disabled={isFetching} onClick={() => void refetch()}>
+              {isFetching ? "A tentar novamente..." : "Tentar novamente"}
+            </Button>
+          </div>
+        )}
         <button
           type="button"
           onClick={handleBack}
@@ -127,7 +156,8 @@ const Produto = () => {
                 alt={product.name}
                 className="w-full h-full object-cover"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = "/placeholder.svg";
+                  const image = e.currentTarget;
+                  if (!image.src.endsWith("/placeholder.svg")) image.src = "/placeholder.svg";
                 }}
               />
             </div>

@@ -10,6 +10,8 @@ The spreadsheet columns currently contain image link, name, price, description a
 
 React Router serves category pages, plant subcategories and product pages. Product URLs contain a permanent product ID and a name slug. Permanent cart IDs are independent of category. Until IDs are added, unique names provide temporary links. Old row-number links resolve by unique name.
 
+The product page distinguishes a missing product from an unavailable catalog. If some sheets fail and the product cannot be found, it offers a retry. Previously loaded products remain visible with a warning if a refresh fails.
+
 ## Cart and checkout
 
 The cart context stores items in browser localStorage under `aquabila-cart`. Prices are stored in cents, with null for unknown prices. The drawer builds a WhatsApp order when all prices are known and a quote request without a total otherwise. There is no server-side order processing or inventory reservation. Availability is confirmed by the shop.

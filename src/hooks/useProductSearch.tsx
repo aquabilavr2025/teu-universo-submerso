@@ -138,9 +138,7 @@ const sanitizeDescription = (text: string): string => {
 };
 
 // Fetch all products from all sheets
-const fetchAllProducts = async (): Promise<SearchableProduct[]> => {
-  const allProducts: SearchableProduct[] = [];
-  
+const fetchAllProducts = async () => {
   const fetchPromises = CATEGORIES.map(async (category) => {
     try {
       const encodedSheetName = encodeURIComponent(category.key);
@@ -155,7 +153,7 @@ const fetchAllProducts = async (): Promise<SearchableProduct[]> => {
         },
       });
       
-      if (!response.ok) return [];
+      if (!response.ok) return null;
       
       const csvText = await response.text();
       const rows = parseCSV(csvText);
@@ -196,24 +194,27 @@ const fetchAllProducts = async (): Promise<SearchableProduct[]> => {
         });
     } catch (error) {
       console.error(`Error fetching ${category.key}:`, error);
-      return [];
+      return null;
     }
   });
   
   const results = await Promise.all(fetchPromises);
-  results.forEach(items => allProducts.push(...items));
-  
-  return allProducts;
+  const failedCategories = CATEGORIES.filter((_, index) => results[index] === null).map(category => category.key);
+  if (failedCategories.length === CATEGORIES.length) throw new Error("Catalog unavailable");
+  return { products: results.flatMap(items => items ?? []), failedCategories };
 };
 
-export const useAllProducts = () => {
-  return useQuery({
-    queryKey: ["all-products"],
-    queryFn: fetchAllProducts,
-    staleTime: 5 * 60 * 1000, // Cache for 5 minutes for search
-    gcTime: 10 * 60 * 1000,
-    refetchOnWindowFocus: false,
-  });
+const catalogOptions = {
+  queryKey: ["all-products"],
+  queryFn: fetchAllProducts,
+  staleTime: 5 * 60 * 1000,
+  gcTime: 10 * 60 * 1000,
+  refetchOnWindowFocus: false,
+  retry: 1,
 };
+
+export const useProductCatalog = () => useQuery(catalogOptions);
+const selectProducts = (catalog: Awaited<ReturnType<typeof fetchAllProducts>>) => catalog.products;
+export const useAllProducts = () => useQuery({ ...catalogOptions, select: selectProducts });
 
 export const SEARCH_CATEGORIES = CATEGORIES.map(c => c.label);

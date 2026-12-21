@@ -7,8 +7,8 @@ Work on one feature branch and PR at a time. Wait for the owner to merge the pre
 | 1 | Testing and documentation foundation | Complete |
 | 2 | Permanent product IDs and migration | Complete |
 | 3 | Price validation and WhatsApp quotes | Complete |
-| 4 | Cart reliability | Ready for review |
-| 5 | Product page loading and recovery | Pending |
+| 4 | Cart reliability | Complete |
+| 5 | Product page loading and recovery | Ready for review |
 | 6 | Shared spreadsheet parsing | Pending |
 | 7 | Stock consistency | Pending |
 | 8 | Search performance and partial failures | Pending |

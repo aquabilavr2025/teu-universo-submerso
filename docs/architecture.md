@@ -14,6 +14,8 @@ React Router serves category pages, plant subcategories and product pages. Produ
 
 The cart context stores items in browser localStorage under `aquabila-cart`. Prices are stored in cents, with null for unknown prices. The drawer builds a WhatsApp order when all prices are known and a quote request without a total otherwise. There is no server-side order processing or inventory reservation. Availability is confirmed by the shop.
 
+Open tabs receive cart changes through the browser storage event. The latest stored cart wins if tabs change it at the same time. Invalid quantity updates are ignored, and setting a quantity to zero removes the item.
+
 ## Hosting
 
 Vite produces static files in `dist`. Vercel rewrites routes to `index.html`. Google Sheets must be readable by the browser for live inventory to work.

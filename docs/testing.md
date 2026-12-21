@@ -10,6 +10,8 @@ Run `npm run test:watch` during development. Tests live in `tests/unit`. Shared 
 
 Install Chromium with `npx playwright install chromium`, then run `npm run test:browser`. Playwright starts Vite on port 4173. Tests live in `tests/browser` and should intercept Google Sheets requests with local fixtures.
 
+The browser suite runs on desktop Chrome and a touch-enabled Pixel 5 viewport. Smartphone emulation covers layout and touch interactions in Chromium. It does not replace testing on physical phones or Safari.
+
 Failure traces and screenshots are written to `test-results`. Inspect a trace with `npx playwright show-trace <trace.zip>`.
 
 ## PR evidence

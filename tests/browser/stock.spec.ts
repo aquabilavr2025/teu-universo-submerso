@@ -14,10 +14,10 @@ test("shows the same stock status in the catalog, product page and search", asyn
   await page.goto("/peixes");
   await expect(page.getByRole("link", { name: /Neon/ })).toContainText("Em Stock");
   await expect(page.getByRole("link", { name: /Betta/ })).toContainText("Sob Encomenda");
-  await expect(page.getByRole("link", { name: /Tetra/ })).toContainText("Disponibilidade a confirmar");
+  await expect(page.getByRole("link", { name: /Tetra/ })).toContainText("Encomende para confirmar a disponibilidade");
   await page.getByRole("link", { name: /Tetra/ }).click();
   await expect(page.getByRole("heading", { name: "Tetra" })).toBeVisible();
-  await expect(page.getByText("Disponibilidade a confirmar")).toBeVisible();
+  await expect(page.getByText("Encomende para confirmar a disponibilidade")).toBeVisible();
   const search = page.getByRole("button", { name: /Pesquisar produtos/ });
   await search.click();
   const dialog = page.getByRole("dialog");

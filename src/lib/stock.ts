@@ -5,5 +5,5 @@ export function parseStockFlag(value: string | null | undefined): 0 | 1 | null {
 }
 
 export function stockLabel(stock: number | null | undefined): string {
-  return stock === 1 ? "Em Stock" : stock === 0 ? "Sob Encomenda" : "Disponibilidade a confirmar";
+  return stock === 1 ? "Em Stock" : stock === 0 ? "Sob Encomenda" : "Encomende para confirmar a disponibilidade";
 }

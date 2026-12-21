@@ -2,6 +2,9 @@
 export function parsePriceCents(value: string | null | undefined): number | null {
   if (value == null) return null;
   let text = value.trim().replace(/^€\s*|\s*€$/g, "").trim();
+  if (/^\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d{1,2})?$/.test(text)) {
+    text = text.replace(/[ \u00a0\u202f]/g, "");
+  }
   if (!text || !/^[\d.,]+$/.test(text)) return null;
 
   if (text.includes(",") && text.includes(".")) {

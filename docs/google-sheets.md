@@ -34,6 +34,6 @@ The application supports both formats during migration. The owner performs all l
 
 ## Prices and quotes
 
-Use a non-negative euro amount with at most two decimal places. Portuguese and international thousands separators are supported. A blank or invalid price is displayed as “Preço sob consulta”. A numeric zero is a valid price.
+Use a non-negative euro amount with at most two decimal places. Portuguese and international thousands separators, including spaces, are supported. A blank or invalid price is displayed as “Preço sob consulta”. A numeric zero is a valid price.
 
-The cart calculates totals in integer cents. If any item has an unknown price, the WhatsApp action requests a quote and omits the total. Old saved zero prices are treated as unknown because the previous version also used zero for missing prices.
+The cart refreshes saved prices when the current catalog loads and calculates totals in integer cents. If any item has an unknown price, the WhatsApp action requests a quote and omits the total. Old saved zero prices are treated as unknown because the previous version also used zero for missing prices.

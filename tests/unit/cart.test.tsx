@@ -37,3 +37,36 @@ describe("cart baseline", () => {
     expect(screen.getByText("3 items / 6 euros")).toBeInTheDocument();
   });
 });
+
+describe("current cart prices", () => {
+  it("uses the current price when adding the same product again", () => {
+    function AddChangedPrice() {
+      const { addItem, totalCents } = useCart();
+      return <>
+        <button onClick={() => addItem(product)}>Known</button>
+        <button onClick={() => addItem({ ...product, price: "Preço sob consulta", priceCents: null })}>Unknown</button>
+        <output>{totalCents === null ? "unknown" : totalCents}</output>
+      </>;
+    }
+    render(<CartProvider><AddChangedPrice /></CartProvider>);
+    fireEvent.click(screen.getByText("Known"));
+    fireEvent.click(screen.getByText("Unknown"));
+    expect(screen.getByText("unknown")).toBeInTheDocument();
+  });
+
+  it("refreshes a saved price when the current catalog has no price", () => {
+    localStorage.setItem("aquabila-cart", JSON.stringify([{ ...product, quantity: 2 }]));
+    function RefreshPrice() {
+      const { syncProducts, totalCents } = useCart();
+      return <>
+        <button onClick={() => syncProducts([{ ...product, category: "Peixes", priceCents: null }])}>Refresh</button>
+        <output>{totalCents === null ? "unknown" : totalCents}</output>
+      </>;
+    }
+    render(<CartProvider><RefreshPrice /></CartProvider>);
+    expect(screen.getByText("400")).toBeInTheDocument();
+    fireEvent.click(screen.getByText("Refresh"));
+    expect(screen.getByText("unknown")).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem("aquabila-cart")!)[0].priceCents).toBeNull();
+  });
+});

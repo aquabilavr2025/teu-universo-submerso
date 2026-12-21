@@ -5,7 +5,8 @@ import { buildWhatsAppMessage, cartTotalCents, restoreCartPrices } from "@/lib/c
 describe("sheet prices", () => {
   it.each([
     ["0", 0], ["2,50€", 250], ["€ 2.5", 250], ["1250", 125000],
-    ["1.250,50", 125050], ["1,250.50", 125050], ["1.250", 125000],
+    ["1 250,50 €", 125050], ["1\u00a0250,50 €", 125050], ["1\u202f250,50", 125050],
+    ["12 34,50", null], ["1.250,50", 125050], ["1,250.50", 125050], ["1.250", 125000],
     ["", null], ["por confirmar", null], ["-2", null], ["12,3456", null],
     ["1.2.3", null], ["2€ extra", null], [null, null],
   ])("parses %s as %s cents", (input, expected) => {

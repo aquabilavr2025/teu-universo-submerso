@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { isHeaderRow, type ProductItem } from "./useGoogleSheet";
 import { assignProductIdentities } from "@/lib/productIdentity";
+import { formatPriceCents, parsePriceCents } from "@/lib/prices";
 
 const SHEET_ID = "1hyIToXk4yncsHUfQdokrKWk1QYdWwTvIVwfegJVA1xU";
 
@@ -30,7 +31,7 @@ export interface SearchableProduct extends ProductItem {
   id: string;
   category: string;
   categoryPath: string;
-  priceValue: number;
+
 }
 
 // Convert Google Drive share links to thumbnail URLs
@@ -136,40 +137,6 @@ const sanitizeDescription = (text: string): string => {
     .trim();
 };
 
-// Extract numeric price value
-const extractPriceValue = (price: string): number => {
-  if (!price) return 0;
-
-  let cleanPrice = price
-    .replace(/[€$\s]/g, "")
-    .trim();
-
-  // Handle European and international price formats
-  if (cleanPrice.includes(",") && cleanPrice.includes(".")) {
-    if (cleanPrice.lastIndexOf(",") > cleanPrice.lastIndexOf(".")) {
-      // European format: 1.250,50
-      cleanPrice = cleanPrice.replace(/\./g, "").replace(",", ".");
-    } else {
-      // International format: 1,250.50
-      cleanPrice = cleanPrice.replace(/,/g, "");
-    }
-  } else if (cleanPrice.includes(",")) {
-    // Portuguese format: 22,50
-    cleanPrice = cleanPrice.replace(",", ".");
-  }
-
-  const value = Number(cleanPrice);
-
-  return Number.isFinite(value) ? value : 0;
-};
-
-const formatPrice = (price: string): string => {
-  if (!price) return "0€";
-  const cleanPrice = price.replace(/[€$]/g, "").trim();
-  if (price.includes("€")) return price;
-  return `${cleanPrice}€`;
-};
-
 // Fetch all products from all sheets
 const fetchAllProducts = async (): Promise<SearchableProduct[]> => {
   const allProducts: SearchableProduct[] = [];
@@ -203,15 +170,15 @@ const fetchAllProducts = async (): Promise<SearchableProduct[]> => {
       })));
       return dataRows.map((row, index) => {
         const [imageLink, name, priceStr, description, stockStr] = row;
-        const formattedPrice = formatPrice(priceStr?.trim() || "0");
+        const priceCents = parsePriceCents(priceStr);
         const stockVal = stockStr?.trim() ? parseInt(stockStr.trim(), 10) : null;
         
         return {
           ...identities[index],
           image: convertDriveLink(imageLink?.trim() || ""),
           name: sanitizeText(name?.trim() || ""),
-          price: formattedPrice,
-          priceValue: extractPriceValue(formattedPrice),
+          price: formatPriceCents(priceCents),
+          priceCents,
           description: sanitizeDescription(description?.trim() || ""),
           stock: isNaN(stockVal as number) ? null : stockVal,
           category: category.label,
@@ -224,9 +191,7 @@ const fetchAllProducts = async (): Promise<SearchableProduct[]> => {
             item.routeId !== "" &&
             name.length >= 2 &&
             /[\p{L}\p{N}]/u.test(name) &&
-            !/^[\d\s€$.,;"']+$/.test(name) &&
-            Number.isFinite(item.priceValue) &&
-            item.priceValue >= 0
+            !/^[\d\s€$.,;"']+$/.test(name)
           );
         });
     } catch (error) {

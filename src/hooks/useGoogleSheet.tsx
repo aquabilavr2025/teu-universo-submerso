@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { assignProductIdentities } from "@/lib/productIdentity";
+import { formatPriceCents, parsePriceCents } from "@/lib/prices";
 
 export interface ProductItem {
   id: string;
@@ -7,6 +8,7 @@ export interface ProductItem {
   image: string;
   name: string;
   price: string;
+  priceCents: number | null;
   description: string;
   stock: number | null;
 }
@@ -128,22 +130,6 @@ const sanitizeText = (text: string): string => {
     .trim();
 };
 
-// Format price to ensure Euro format
-const formatPrice = (price: string): string => {
-  if (!price) return "0€";
-  
-  // Remove any existing currency symbols and clean up
-  const cleanPrice = price.replace(/[€$]/g, "").trim();
-  
-  // If already has € at the end, return as is
-  if (price.includes("€")) {
-    return price;
-  }
-  
-  // Add € symbol
-  return `${cleanPrice}€`;
-};
-
 // Detect if the first row looks like a header row
 export const isHeaderRow = (row: string[]): boolean => {
   const headerKeywords = [
@@ -197,12 +183,14 @@ const fetchSheetData = async (tabName: string): Promise<ProductItem[]> => {
     const [imageLink, name, priceStr, description, stockStr] = row;
     
     const stockVal = stockStr?.trim() ? parseInt(stockStr.trim(), 10) : null;
+    const priceCents = parsePriceCents(priceStr);
     
     return {
       ...identities[index],
       image: convertDriveLink(imageLink?.trim() || ""),
       name: sanitizeText(name?.trim() || ""),
-      price: formatPrice(priceStr?.trim() || "0"),
+      price: formatPriceCents(priceCents),
+      priceCents,
       description: sanitizeText(description?.trim() || ""),
       stock: isNaN(stockVal as number) ? null : stockVal,
     };

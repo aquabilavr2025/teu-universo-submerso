@@ -36,7 +36,7 @@ describe("product identity", () => {
   });
 
   it("migrates only uniquely matching legacy cart entries in the same category", () => {
-    const cart = [{ id: "peixes-1", name: "Neon", price: "2€", priceValue: 2, image: "", quantity: 2 }];
+    const cart = [{ id: "peixes-1", name: "Neon", price: "2€", priceCents: 200, image: "", quantity: 2 }];
     const products = [{ id: first, name: "Neon", category: "Peixes" }];
     expect(migrateCartIds(cart, products)[0].id).toBe(first);
     expect(migrateCartIds(cart, [...products, { id: second, name: "Neon", category: "Peixes" }])).toEqual(cart);

@@ -44,10 +44,10 @@ const queryClient = new QueryClient();
 
 const AppShell = () => {
   const { data: products } = useAllProducts();
-  const { migrateIds } = useCart();
+  const { syncProducts } = useCart();
   useEffect(() => {
-    if (products) migrateIds(products);
-  }, [products, migrateIds]);
+    if (products) syncProducts(products);
+  }, [products, syncProducts]);
 
   return (
     <>

@@ -1,15 +1,19 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from "react";
 
 import { migrateCartIds } from "@/lib/migrateCartIds";
+import { cartTotalCents, restoreCartPrices } from "@/lib/cartPrices";
+import { formatPriceCents } from "@/lib/prices";
 
 export interface CartItem {
   id: string;
   name: string;
   price: string;
-  priceValue: number;
+  priceCents: number | null;
   image: string;
   quantity: number;
 }
+
+type CatalogProduct = { id: string; name: string; category: string; priceCents: number | null };
 
 interface CartContextType {
   items: CartItem[];
@@ -17,9 +21,9 @@ interface CartContextType {
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
-  migrateIds: (products: { id: string; name: string; category: string }[]) => void;
+  syncProducts: (products: CatalogProduct[]) => void;
   totalItems: number;
-  totalPrice: number;
+  totalCents: number | null;
   isOpen: boolean;
   setIsOpen: (open: boolean) => void;
 }
@@ -29,24 +33,21 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 const CART_STORAGE_KEY = "aquabila-cart";
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
-  const [items, setItems] = useState<CartItem[]>([]);
+  const [items, setItems] = useState<CartItem[]>(() => {
+    try {
+      return restoreCartPrices(JSON.parse(localStorage.getItem(CART_STORAGE_KEY) ?? "[]"));
+    } catch {
+      return [];
+    }
+  });
   const [isOpen, setIsOpen] = useState(false);
 
-  // Load cart from localStorage on mount
   useEffect(() => {
-    const stored = localStorage.getItem(CART_STORAGE_KEY);
-    if (stored) {
-      try {
-        setItems(JSON.parse(stored));
-      } catch (e) {
-        console.error("Failed to parse cart from localStorage");
-      }
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+    } catch {
+      // The cart remains usable in memory if browser storage is unavailable.
     }
-  }, []);
-
-  // Save cart to localStorage on change
-  useEffect(() => {
-    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
   }, [items]);
 
   const addItem = (newItem: Omit<CartItem, "quantity">) => {
@@ -55,7 +56,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       if (existing) {
         return prev.map((item) =>
           item.id === newItem.id
-            ? { ...item, quantity: item.quantity + 1 }
+            ? { ...item, price: newItem.price, priceCents: newItem.priceCents, quantity: item.quantity + 1 }
             : item
         );
       }
@@ -78,8 +79,19 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     );
   };
 
-  const migrateIds = useCallback((products: { id: string; name: string; category: string }[]) => {
-    setItems((previous) => migrateCartIds(previous, products));
+  const syncProducts = useCallback((products: CatalogProduct[]) => {
+    setItems((previous) => {
+      const byId = new Map(products.map((product) => [product.id, product]));
+      const migrated = migrateCartIds(previous, products);
+      let changed = false;
+      const refreshed = migrated.map((item) => {
+        const product = byId.get(item.id);
+        if (!product || product.priceCents === item.priceCents) return item;
+        changed = true;
+        return { ...item, priceCents: product.priceCents, price: formatPriceCents(product.priceCents) };
+      });
+      return changed ? refreshed : migrated;
+    });
   }, []);
 
   const clearCart = () => {
@@ -87,10 +99,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
-  const totalPrice = items.reduce(
-    (sum, item) => sum + item.priceValue * item.quantity,
-    0
-  );
+  const totalCents = cartTotalCents(items);
 
   return (
     <CartContext.Provider
@@ -100,9 +109,9 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
         removeItem,
         updateQuantity,
         clearCart,
-        migrateIds,
+        syncProducts,
         totalItems,
-        totalPrice,
+        totalCents,
         isOpen,
         setIsOpen,
       }}

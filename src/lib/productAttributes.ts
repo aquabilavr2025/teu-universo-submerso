@@ -1,13 +1,5 @@
 import type { ProductItem } from "@/hooks/useGoogleSheet";
 
-/** Numeric price (in euros) parsed from the sheet's price column. */
-export const parsePrice = (price: string): number => {
-  const value = Number.parseFloat(
-    price.replace(/[^0-9.,]/g, "").replace(/\.(?=\d{3}\b)/g, "").replace(",", "."),
-  );
-  return Number.isNaN(value) ? Number.POSITIVE_INFINITY : value;
-};
-
 const BRAND_STOPWORDS = new Set([
   "kit", "pack", "planta", "plantas", "peixe", "peixes", "filtro", "bomba",
   "aquario", "aquário", "substrato", "areia", "tronco", "rocha", "luz",

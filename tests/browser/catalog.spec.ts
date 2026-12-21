@@ -13,7 +13,7 @@ test("opens a product and adds it to the cart", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Neon" })).toBeVisible();
   await page.getByRole("button", { name: "Adicionar ao carrinho" }).click();
   await expect(page.getByRole("dialog")).toContainText("Neon");
-  await expect(page.getByRole("dialog")).toContainText("2.00€");
+  await expect(page.getByRole("dialog")).toContainText(/2,00\s*€/);
 });
 
 test("redirects an old row link to the permanent product ID", async ({ page }) => {
@@ -50,4 +50,34 @@ test("redirects a permanent link after a category change", async ({ page }) => {
   await page.goto(`/peixes/${id}/filtro`);
   await expect(page.getByRole("heading", { name: "Filtro" })).toBeVisible();
   await expect(page).toHaveURL(`/filtragem/${id}/filtro`);
+});
+
+test("requests a quote without an incomplete total for an unknown price", async ({ page }) => {
+  await page.route("https://docs.google.com/**", async route => {
+    const sheet = new URL(route.request().url()).searchParams.get("sheet");
+    await route.fulfill({
+      status: 200, contentType: "text/csv",
+      headers: { "access-control-allow-origin": "*" },
+      body: sheet === "peixes"
+        ? `"Imagem","Nome","Preço","Descrição","Stock","Product ID"
+"/placeholder.svg","Neon","","Peixe","1","p-11111111-1111-4111-8111-111111111111"`
+        : '"Imagem","Nome","Preço","Descrição","Stock","Product ID"',
+    });
+  });
+  await page.addInitScript(() => {
+    window.open = (url) => {
+      document.documentElement.dataset.quoteUrl = String(url);
+      return null;
+    };
+  });
+  await page.goto("/peixes/1/neon");
+  await expect(page.getByText("Preço sob consulta")).toBeVisible();
+  await page.getByRole("button", { name: "Adicionar ao carrinho" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toContainText("A confirmar");
+  await dialog.getByRole("button", { name: "Pedir orçamento via WhatsApp" }).click();
+  const url = await page.locator("html").getAttribute("data-quote-url");
+  const message = new URL(url!).searchParams.get("text")!;
+  expect(message).toContain("Preço sob consulta");
+  expect(message).not.toContain("Total:");
 });

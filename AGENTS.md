@@ -8,6 +8,12 @@ Apply these instructions to every prompt in this repository.
 - Check the current branch and working tree. Preserve the user's changes.
 - Follow `docs/repair-roadmap.md` for the agreed repair sequence. Work on one feature at a time.
 
+## Ponytail skills
+
+- Before any code change, read and apply the `ponytail:ponytail` skill. Use its default full level unless the user specifies another.
+- After all changes and local checks, read and apply `ponytail:ponytail-review` to the final diff. Fix confirmed issues and review the updated diff before delivery.
+- If a skill is unavailable, report it and follow the same minimal-change and review principles locally.
+
 ## Work locally
 
 - Implement, run tests, build, inspect screenshots and validate changes locally.

@@ -10,6 +10,8 @@ import {
 } from "@/components/ui/sheet";
 import { useCart } from "@/contexts/CartContext";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { buildWhatsAppMessage } from "@/lib/cartPrices";
+import { formatPriceCents } from "@/lib/prices";
 
 const CartDrawer = () => {
   const {
@@ -18,30 +20,15 @@ const CartDrawer = () => {
     updateQuantity,
     clearCart,
     totalItems,
-    totalPrice,
+    totalCents,
     isOpen,
     setIsOpen,
   } = useCart();
 
   const whatsappNumber = "351938589917";
 
-  const generateWhatsAppMessage = () => {
-    if (items.length === 0) return "";
-
-    const itemsList = items
-      .map(
-        (item, index) =>
-          `${index + 1}. ${item.name} - ${item.quantity}x - ${item.price}`
-      )
-      .join("\n");
-
-    const message = `Olá AquaBila! Gostaria de encomendar os seguintes itens:\n\n${itemsList}\n\nTotal: ${totalPrice.toFixed(2)}€\n\nPor favor, confirmem a disponibilidade.`;
-
-    return encodeURIComponent(message);
-  };
-
   const handleCheckout = () => {
-    const message = generateWhatsAppMessage();
+    const message = encodeURIComponent(buildWhatsAppMessage(items));
     window.open(`https://wa.me/${whatsappNumber}?text=${message}`, "_blank");
   };
 
@@ -139,7 +126,7 @@ const CartDrawer = () => {
               <div className="flex items-center justify-between mb-4">
                 <span className="text-muted-foreground">Total</span>
                 <span className="text-2xl font-bold text-foreground">
-                  {totalPrice.toFixed(2)}€
+                  {totalCents === null ? "A confirmar" : formatPriceCents(totalCents)}
                 </span>
               </div>
               <Button
@@ -147,7 +134,7 @@ const CartDrawer = () => {
                 className="w-full bg-[#25D366] hover:bg-[#20BD5A] text-white h-12 rounded-full text-base font-medium gap-2"
               >
                 <ShoppingCart className="w-5 h-5" />
-                Finalizar Encomenda via WhatsApp
+                {totalCents === null ? "Pedir orçamento via WhatsApp" : "Finalizar Encomenda via WhatsApp"}
               </Button>
               <Button
                 variant="ghost"

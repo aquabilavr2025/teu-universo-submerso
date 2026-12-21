@@ -81,6 +81,7 @@ const FeaturedFishCarousel = ({ fish, isLoading }: FeaturedFishCarouselProps) =>
                 image={fish.image}
                 name={fish.name}
                 price={fish.price}
+                stock={fish.stock}
                 showAddToCart
               />
             </div>

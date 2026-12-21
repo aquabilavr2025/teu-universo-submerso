@@ -1,4 +1,4 @@
-import { Package } from "lucide-react";
+import StockBadge from "@/components/ui/StockBadge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link, useLocation } from "react-router-dom";
 import { getProductPath } from "@/lib/productRoute";
@@ -22,40 +22,11 @@ const ProductCard = ({
   image,
   name,
   price,
-  description,
   category,
-  quantity,
   stock,
   href,
 }: ProductCardProps) => {
   const location = useLocation();
-
-  const displayStock = stock ?? quantity;
-
-  const getStockLabel = (
-    value: number | null | undefined
-  ): string | null => {
-    if (value === null || value === undefined) {
-      return null;
-    }
-
-    return value === 1 ? "Em Stock" : "Sob Encomenda";
-  };
-
-  const getStockClasses = (
-    value: number | null | undefined
-  ): string => {
-    if (value === null || value === undefined) {
-      return "";
-    }
-
-    return value === 1
-      ? "bg-green-100 text-green-700"
-      : "bg-amber-100 text-amber-700";
-  };
-
-  const stockLabel = getStockLabel(displayStock);
-  const stockClasses = getStockClasses(displayStock);
 
   const currentPage = `${location.pathname}${location.search}`;
 
@@ -74,24 +45,14 @@ const ProductCard = ({
         </div>
 
         <CardContent className="flex flex-1 flex-col gap-3 p-5">
-          {(category || stockLabel) && (
-            <div className="flex flex-wrap items-center gap-2">
-              {category && (
-                <span className="inline-block rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
-                  {category}
-                </span>
-              )}
-
-              {stockLabel && (
-                <span
-                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium ${stockClasses}`}
-                >
-                  <Package className="h-3 w-3" />
-                  {stockLabel}
-                </span>
-              )}
-            </div>
-          )}
+          <div className="flex flex-wrap items-center gap-2">
+            {category && (
+              <span className="inline-block rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
+                {category}
+              </span>
+            )}
+            <StockBadge stock={stock} />
+          </div>
 
           <h3 className="line-clamp-2 font-heading text-lg font-semibold tracking-tight text-foreground">
             {name}

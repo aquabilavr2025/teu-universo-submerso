@@ -9,7 +9,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { ShoppingCart, Package, ArrowLeft } from "lucide-react";
+import { ShoppingCart, ArrowLeft } from "lucide-react";
+import StockBadge from "@/components/ui/StockBadge";
 import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
 import { parseDescriptionBullets } from "@/lib/utils";
@@ -168,19 +169,7 @@ const Produto = () => {
             <div className="flex items-center gap-2 flex-wrap">
               <Badge variant="secondary">{product.category}</Badge>
 
-              {product.stock !== null && !isNaN(product.stock) && (
-                <Badge
-                  variant={product.stock === 1 ? "default" : "secondary"}
-                  className={
-                    product.stock === 1
-                      ? "bg-green-600 hover:bg-green-700"
-                      : "bg-amber-500 hover:bg-amber-600 text-white"
-                  }
-                >
-                  <Package className="w-3 h-3 mr-1" />
-                  {product.stock === 1 ? "Em Stock" : "Sob Encomenda"}
-                </Badge>
-              )}
+              <StockBadge stock={product.stock} />
             </div>
 
             <h1 className="font-heading text-3xl md:text-4xl font-bold text-foreground tracking-tight leading-tight">

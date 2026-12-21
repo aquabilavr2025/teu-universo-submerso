@@ -7,6 +7,7 @@ import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import StockBadge from "@/components/ui/StockBadge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useAllProducts, SEARCH_CATEGORIES } from "@/hooks/useProductSearch";
 import type { SearchableProduct } from "@/hooks/useProductSearch";
@@ -313,9 +314,10 @@ export const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
                       <h4 className="font-medium text-foreground truncate">
                         <HighlightedText text={product.name} query={debouncedQuery} />
                       </h4>
-                      <div className="flex items-center gap-2 mt-1">
+                      <div className="flex flex-wrap items-center gap-2 mt-1">
                         <Badge variant="secondary" className="text-xs">{product.category}</Badge>
                         <span className="text-sm font-semibold text-primary">{product.price}</span>
+                        <StockBadge stock={product.stock} />
                       </div>
                     </div>
                     <Button

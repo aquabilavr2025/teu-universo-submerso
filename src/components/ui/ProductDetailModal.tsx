@@ -7,7 +7,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { ShoppingCart, Package, X } from "lucide-react";
+import { ShoppingCart, X } from "lucide-react";
+import StockBadge from "@/components/ui/StockBadge";
 import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
 import { ProductItem } from "@/hooks/useGoogleSheet";
@@ -71,15 +72,7 @@ const ProductDetailModal = ({
           <div className="flex items-center gap-2 flex-wrap">
             {category && <Badge variant="secondary">{category}</Badge>}
 
-            {product.stock !== null && (
-              <Badge
-                variant={product.stock > 0 ? "default" : "destructive"}
-                className={product.stock > 0 ? "bg-green-600 hover:bg-green-700" : ""}
-              >
-                <Package className="w-3 h-3 mr-1" />
-                {product.stock > 0 ? `${product.stock} em stock` : "Esgotado"}
-              </Badge>
-            )}
+            <StockBadge stock={product.stock} />
           </div>
 
           <div>

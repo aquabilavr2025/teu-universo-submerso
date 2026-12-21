@@ -1,5 +1,6 @@
 import { assignProductIdentities } from "./productIdentity";
 import { formatPriceCents, parsePriceCents } from "./prices";
+import { parseStockFlag } from "./stock";
 
 export const SHEET_ID = "1hyIToXk4yncsHUfQdokrKWk1QYdWwTvIVwfegJVA1xU";
 
@@ -85,11 +86,10 @@ export function parseInventory(csv: string, sheetName: string): ProductItem[] {
   })));
   return data.map((row, index) => {
     const priceCents = parsePriceCents(row[2]);
-    const stock = row[4]?.trim() ? parseInt(row[4], 10) : NaN;
     return {
       ...identities[index], image: convertDriveLink(row[0]?.trim() ?? ""), name: names[index],
       price: formatPriceCents(priceCents), priceCents,
-      description: cleanDescription(row[3] ?? ""), stock: Number.isNaN(stock) ? null : stock,
+      description: cleanDescription(row[3] ?? ""), stock: parseStockFlag(row[4]),
     };
   }).filter(item => item.name.length > 0);
 }

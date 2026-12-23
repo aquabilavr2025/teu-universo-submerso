@@ -23,7 +23,7 @@ Each PR includes tests, relevant documentation and validation evidence. Update t
 
 ## Baseline
 
-The initial production build and TypeScript check pass. ESLint reports three errors in generated UI components and the Tailwind configuration, plus warnings. Local checks report lint failures until PR 12 resolves them.
+The initial production build and TypeScript check pass. ESLint initially reported three errors in generated UI components and the Tailwind configuration, plus warnings. The errors have been corrected in PR 17. Remaining warnings are tracked for quality checks in PR 12.
 
 The original app used row-based product IDs and fetched global search inventory even while search was closed. Permanent ID support is now available. Search loads on demand.
 

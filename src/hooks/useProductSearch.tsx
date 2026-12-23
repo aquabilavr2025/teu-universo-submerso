@@ -1,27 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
+import { CATALOG_CATEGORIES as CATEGORIES } from "@/lib/categories";
 import { parseInventory, SHEET_ID, type ProductItem } from "@/lib/spreadsheet";
-
-// All categories to fetch for global search
-const CATEGORIES = [
-  { key: "peixes", label: "Peixes", path: "/peixes" },
-  { key: "Plantas em Vaso", label: "Plantas em Vaso", path: "/plantas/em-vaso" },
-  { key: "Plantas in Vitro", label: "Plantas in Vitro", path: "/plantas/in-vitro" },
-  { key: "Plantas em Clip", label: "Plantas em Clip", path: "/plantas/em-clip" },
-  { key: "alimentação", label: "Alimentação", path: "/alimentacao" },
-  { key: "condicionadores", label: "Condicionadores", path: "/condicionadores" },
-  { key: "fertilizantes", label: "Fertilizantes", path: "/fertilizantes" },
-  { key: "Iluminação", label: "Iluminação", path: "/iluminacao" },
-  { key: "substratos", label: "Substratos", path: "/substratos" },
-  { key: "Testes/Medicamentos", label: "Testes/Medicamentos", path: "/testes-medicamentos" },
-  { key: "Aquários", label: "Aquários", path: "/aquarios" },
-  { key: "Aquecimento", label: "Aquecimento", path: "/aquecimento" },
-  { key: "Acessórios", label: "Acessórios", path: "/acessorios" },
-  { key: "Co2", label: "Co2", path: "/co2" },
-  { key: "Alimentação Congelada", label: "Alimentação Congelada", path: "/alimentacao-congelada" },
-  { key: "Troncos/Rochas", label: "Troncos/Rochas", path: "/troncos-rochas" },
-  { key: "Filtragem", label: "Filtragem", path: "/filtragem" },
-  { key: "Jix/Sobo", label: "Jix/Sobo", path: "/jix-sobo" },
-];
 
 export interface SearchableProduct extends ProductItem {
   id: string;
@@ -34,7 +13,7 @@ export interface SearchableProduct extends ProductItem {
 const fetchAllProducts = async () => {
   const fetchPromises = CATEGORIES.map(async (category) => {
     try {
-      const encodedSheetName = encodeURIComponent(category.key);
+      const encodedSheetName = encodeURIComponent(category.sheet);
       const timestamp = Date.now();
       const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodedSheetName}&_t=${timestamp}`;
       
@@ -48,7 +27,7 @@ const fetchAllProducts = async () => {
       
       if (!response.ok) return null;
       
-      const items = parseInventory(await response.text(), category.key);
+      const items = parseInventory(await response.text(), category.sheet);
       return items.map(item => ({ ...item, category: category.label, categoryPath: category.path })).filter(item => {
           const name = item.name.trim();
             //Validação que checka se os nomes são apenas números ou símbolos
@@ -60,13 +39,13 @@ const fetchAllProducts = async () => {
           );
         });
     } catch (error) {
-      console.error(`Error fetching ${category.key}:`, error);
+      console.error(`Error fetching ${category.sheet}:`, error);
       return null;
     }
   });
   
   const results = await Promise.all(fetchPromises);
-  const failedCategories = CATEGORIES.filter((_, index) => results[index] === null).map(category => category.key);
+  const failedCategories = CATEGORIES.filter((_, index) => results[index] === null).map(category => category.sheet);
   if (failedCategories.length === CATEGORIES.length) throw new Error("Catalog unavailable");
   return { products: results.flatMap(items => items ?? []), failedCategories };
 };

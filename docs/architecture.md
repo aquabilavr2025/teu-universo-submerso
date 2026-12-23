@@ -8,6 +8,8 @@ Search displays available results with a warning and retry when some categories 
 
 The spreadsheet columns currently contain image link, name, price, description and stock flag. See [Google Sheets](google-sheets.md) for the contract and planned changes.
 
+Category pages, navigation and search share the definitions in `src/lib/categories.ts`. Plant subcategories and legacy tabs are defined in `src/lib/plantCategories.ts`. Sheet names are exact and case-sensitive.
+
 ## Navigation
 
 React Router serves category pages, plant subcategories and product pages. Product URLs contain a permanent product ID and a name slug. Permanent cart IDs are independent of category. Until IDs are added, unique names provide temporary links. Old row-number links resolve by unique name.

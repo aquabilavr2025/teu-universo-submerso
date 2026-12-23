@@ -1,11 +1,10 @@
+import { CATEGORIES } from "@/lib/categories";
 import CategoryPageTemplate from "@/components/catalog/CategoryPageTemplate";
 
 const Aquecimento = () => (
   <CategoryPageTemplate
-    sheet="Aquecimento"
-    title="Aquecimento"
+    category={CATEGORIES["aquecimento"]}
     subtitle="Mantém a temperatura ideal do teu aquário com os nossos aquecedores e termómetros."
-    href="/aquecimento"
     emptyMessage="Nenhum produto de aquecimento disponível de momento."
   />
 );

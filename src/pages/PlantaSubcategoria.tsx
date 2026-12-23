@@ -12,7 +12,7 @@ const PlantaSubcategoria = () => {
   const subcategory = PLANT_SUBCATEGORIES.find((item) => item.slug === slug);
 
   const { data: inventory, isLoading, isError, refetch, isFetching } =
-    useGoogleSheet(subcategory?.sheet ?? "plantas-vaso");
+    useGoogleSheet(subcategory?.sheet ?? "Plantas em Vaso");
 
   if (!subcategory) {
     return <Navigate to="/plantas" replace />;

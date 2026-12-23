@@ -26,6 +26,10 @@ The cart context stores items in browser localStorage under `aquabila-cart`. Pri
 
 Open tabs receive cart changes through the browser storage event. The latest stored cart wins if tabs change it at the same time. Invalid quantity updates are ignored, and setting a quantity to zero removes the item.
 
+## Source maintenance
+
+The application uses only the UI components imported by its routes and shared components. Remove unused components and their direct dependencies together. Keep the npm lockfile in sync with `package.json`.
+
 ## Hosting
 
 Vite produces static files in `dist`. Vercel rewrites routes to `index.html`. Google Sheets must be readable by the browser for live inventory to work.

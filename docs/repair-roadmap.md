@@ -13,8 +13,8 @@ Work on one feature branch and PR at a time. Wait for the owner to merge the pre
 | 7 | Stock consistency | Complete |
 | 8 | Search performance and partial failures | Complete |
 | 9 | Shared category definitions | Complete |
-| 10 | Empty UI and unused props | Ready for review |
-| 11 | Dead code and dependencies | Pending |
+| 10 | Empty UI and unused props | Complete |
+| 11 | Dead code and dependencies | Ready for review |
 | 12 | Quality checks and delivery | Pending |
 | 13 | Full frontend and user experience review | Pending |
 | 14 | Smart loading and performance | Pending |

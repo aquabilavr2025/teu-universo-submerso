@@ -14,8 +14,8 @@ Work on one feature branch and PR at a time. Wait for the owner to merge the pre
 | 8 | Search performance and partial failures | Complete |
 | 9 | Shared category definitions | Complete |
 | 10 | Empty UI and unused props | Complete |
-| 11 | Dead code and dependencies | Ready for review |
-| 12 | Quality checks and delivery | Pending |
+| 11 | Dead code and dependencies | Complete |
+| 12 | Quality checks and delivery | Ready for review |
 | 13 | Full frontend and user experience review | Pending |
 | 14 | Smart loading and performance | Pending |
 
@@ -23,7 +23,7 @@ Each PR includes tests, relevant documentation and validation evidence. Update t
 
 ## Baseline
 
-The initial production build and TypeScript check pass. ESLint initially reported three errors in generated UI components and the Tailwind configuration, plus warnings. The errors have been corrected in PR 17. Remaining warnings are tracked for quality checks in PR 12.
+The initial production build and TypeScript check pass. ESLint initially reported three errors in generated UI components and the Tailwind configuration, plus warnings. The errors have been corrected in PR 17. PR 12 resolves the remaining warnings and makes lint fail on warnings.
 
 The original app used row-based product IDs and fetched global search inventory even while search was closed. Permanent ID support is now available. Search loads on demand.
 

@@ -1,4 +1,4 @@
-import type { CartItem } from "@/contexts/CartContext";
+import type { CartItem } from "@/contexts/cart-context";
 import { isPermanentProductId } from "./productIdentity";
 import { slugify } from "./slug";
 

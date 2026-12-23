@@ -12,7 +12,8 @@ import {
   QueryClientProvider,
 } from "@tanstack/react-query";
 
-import { CartProvider, useCart } from "@/contexts/CartContext";
+import { CartProvider } from "@/contexts/CartContext";
+import { useCart } from "@/contexts/cart-context";
 import { useAllProducts } from "@/hooks/useProductSearch";
 import { useEffect } from "react";
 import CartDrawer from "@/components/cart/CartDrawer";

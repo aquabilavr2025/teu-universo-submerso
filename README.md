@@ -25,7 +25,7 @@ npm run test:browser
 npm run check
 ```
 
-All checks run locally. The existing lint errors are tracked in the repair roadmap. See [testing](docs/testing.md) for browser setup and evidence.
+All checks run locally. Lint fails on warnings as well as errors. See [testing](docs/testing.md) for browser setup and evidence.
 
 ## Project guide
 

@@ -11,7 +11,7 @@ import StockBadge from "@/components/ui/StockBadge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useProductCatalog, SEARCH_CATEGORIES } from "@/hooks/useProductSearch";
 import type { SearchableProduct } from "@/hooks/useProductSearch";
-import { useCart } from "@/contexts/CartContext";
+import { useCart } from "@/contexts/cart-context";
 import { cn } from "@/lib/utils";
 import { getProductPath } from "@/lib/productRoute";
 import { useNavigate } from "react-router-dom";

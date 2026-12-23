@@ -1,20 +1,13 @@
 interface PageHeroProps {
   title: string;
   subtitle?: string;
-  image?: string;
 }
 
-const PageHero = ({ title, subtitle, image }: PageHeroProps) => {
+const PageHero = ({ title, subtitle }: PageHeroProps) => {
   return (
     <section className="relative py-20 md:py-28 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 gradient-ocean opacity-90" />
-      {image && (
-        <div className="absolute inset-0 opacity-20">
-          <img src={image} alt="" className="w-full h-full object-cover" />
-        </div>
-      )}
-      
       {/* Animated bubbles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {[...Array(5)].map((_, i) => (

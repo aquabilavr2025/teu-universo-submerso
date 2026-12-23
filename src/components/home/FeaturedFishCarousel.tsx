@@ -7,6 +7,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import { Button } from "@/components/ui/button";
 import ProductCard from "@/components/ui/ProductCard";
 import ProductCardSkeleton from "@/components/ui/ProductCardSkeleton";
 import type { ProductItem } from "@/hooks/useGoogleSheet";
@@ -14,6 +15,8 @@ import type { ProductItem } from "@/hooks/useGoogleSheet";
 interface FeaturedFishCarouselProps {
   fish: ProductItem[];
   isLoading: boolean;
+  isError: boolean;
+  onRetry: () => void;
 }
 
 // Fisher-Yates shuffle
@@ -26,7 +29,7 @@ const shuffleArray = <T,>(array: T[]): T[] => {
   return shuffled;
 };
 
-const FeaturedFishCarousel = ({ fish, isLoading }: FeaturedFishCarouselProps) => {
+const FeaturedFishCarousel = ({ fish, isLoading, isError, onRetry }: FeaturedFishCarouselProps) => {
   // Randomize fish selection on each mount
   const randomizedFish = useMemo(() => {
     if (!fish || fish.length === 0) return [];
@@ -46,10 +49,21 @@ const FeaturedFishCarousel = ({ fish, isLoading }: FeaturedFishCarouselProps) =>
     );
   }
 
+  if (randomizedFish.length === 0 && isError) {
+    return (
+      <div className="text-center text-muted-foreground">
+        <p>Não foi possível carregar os peixes em destaque.</p>
+        <Button type="button" variant="outline" className="mt-4" onClick={onRetry}>
+          Tentar novamente
+        </Button>
+      </div>
+    );
+  }
+
   if (randomizedFish.length === 0) {
     return (
       <p className="col-span-3 text-center text-muted-foreground">
-        Peixes em destaque a carregar...
+        Não há peixes em destaque de momento.
       </p>
     );
   }
@@ -82,7 +96,7 @@ const FeaturedFishCarousel = ({ fish, isLoading }: FeaturedFishCarouselProps) =>
                 name={fish.name}
                 price={fish.price}
                 stock={fish.stock}
-                showAddToCart
+                href="/peixes"
               />
             </div>
           </CarouselItem>

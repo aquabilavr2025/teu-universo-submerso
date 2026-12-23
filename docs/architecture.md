@@ -16,6 +16,8 @@ React Router serves category pages, plant subcategories and product pages. Produ
 
 The product page distinguishes a missing product from an unavailable catalog. If some sheets fail and the product cannot be found, it offers a retry. Previously loaded products remain visible with a warning if a refresh fails.
 
+The homepage featured-fish section distinguishes loading, empty and failed responses. A failed request without cached fish offers a retry.
+
 The shared stock badge interprets the sheet flag consistently in catalog cards, product pages and search. Unknown flags do not imply availability.
 
 ## Cart and checkout

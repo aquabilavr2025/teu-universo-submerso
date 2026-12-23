@@ -8,13 +8,8 @@ interface ProductCardProps {
   image: string;
   name: string;
   price: string;
-  description?: string;
-  category?: string;
-  quantity?: number;
   stock?: number | null;
-  showWhatsAppButton?: boolean;
-  showAddToCart?: boolean;
-  href?: string;
+  href: string;
 }
 
 const ProductCard = ({
@@ -22,7 +17,6 @@ const ProductCard = ({
   image,
   name,
   price,
-  category,
   stock,
   href,
 }: ProductCardProps) => {
@@ -46,11 +40,6 @@ const ProductCard = ({
 
         <CardContent className="flex flex-1 flex-col gap-3 p-5">
           <div className="flex flex-wrap items-center gap-2">
-            {category && (
-              <span className="inline-block rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
-                {category}
-              </span>
-            )}
             <StockBadge stock={stock} />
           </div>
 
@@ -72,7 +61,7 @@ const ProductCard = ({
   if (!routeId) return card;
   return (
     <Link
-      to={getProductPath(href ?? "/peixes", routeId, name)}
+      to={getProductPath(href, routeId, name)}
       state={{ from: currentPage }}
       className="block h-full"
     >

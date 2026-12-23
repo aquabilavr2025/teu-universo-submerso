@@ -17,7 +17,7 @@ import waterCareImageFallback from "@/assets/water-care.jpg";
 import substrateImageFallback from "@/assets/substrate.jpg";
 
 const Index = () => {
-  const { data: fishData, isLoading: isFishLoading } = useGoogleSheet("peixes");
+  const { data: fishData, isLoading: isFishLoading, isError: isFishError, refetch: refetchFish } = useGoogleSheet("peixes");
   const { data: homepageImages, isLoading: isImagesLoading } = useHomepageImages();
 
   // Use dynamic images with fallbacks
@@ -152,7 +152,7 @@ const Index = () => {
             </Button>
           </div>
 
-          <FeaturedFishCarousel fish={fishData || []} isLoading={isFishLoading} />
+          <FeaturedFishCarousel fish={fishData || []} isLoading={isFishLoading} isError={isFishError} onRetry={refetchFish} />
         </div>
       </section>
 

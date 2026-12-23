@@ -20,7 +20,6 @@ interface ProductDetailModalProps {
   onOpenChange: (open: boolean) => void;
   category?: string;
   showAddToCart?: boolean;
-  showWhatsAppButton?: boolean;
 }
 
 const ProductDetailModal = ({
@@ -47,7 +46,7 @@ const ProductDetailModal = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-lg p-0 gap-0 overflow-hidden rounded-2xl">
+      <DialogContent aria-describedby={undefined} className="max-w-lg p-0 gap-0 overflow-hidden rounded-2xl">
         <DialogTitle className="sr-only">{product.name}</DialogTitle>
 
         <button
@@ -104,15 +103,6 @@ const ProductDetailModal = ({
                     Sem descrição disponível.
                   </p>
                 )}
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="detalhes">
-              <AccordionTrigger className="text-sm font-medium">
-                Detalhes
-              </AccordionTrigger>
-              <AccordionContent>
-                <div />
               </AccordionContent>
             </AccordionItem>
           </Accordion>

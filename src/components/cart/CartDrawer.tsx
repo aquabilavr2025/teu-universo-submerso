@@ -7,7 +7,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { useCart } from "@/contexts/CartContext";
+import { useCart } from "@/contexts/cart-context";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { buildWhatsAppMessage } from "@/lib/cartPrices";
 import { formatPriceCents } from "@/lib/prices";

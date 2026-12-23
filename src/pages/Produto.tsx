@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/accordion";
 import { ShoppingCart, ArrowLeft } from "lucide-react";
 import StockBadge from "@/components/ui/StockBadge";
-import { useCart } from "@/contexts/CartContext";
+import { useCart } from "@/contexts/cart-context";
 import { toast } from "sonner";
 import { parseDescriptionBullets } from "@/lib/utils";
 import { useProductCatalog } from "@/hooks/useProductSearch";

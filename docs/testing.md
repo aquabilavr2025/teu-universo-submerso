@@ -18,4 +18,4 @@ Failure traces and screenshots are written to `test-results`. Inspect a trace wi
 
 Include the failing case and the test that now passes. For visible changes, capture before and after screenshots with the same fixture and viewport. Include desktop and mobile when layout is affected. Save screenshots locally and attach them to the PR when available. Record the commit tested. Never use private customer data.
 
-For logic-only changes, include test output and reproduction steps. Run `npm run check` locally to execute typecheck, tests, lint, build and browser tests. It reports every failed command and exits unsuccessfully if any fail. Lint warnings remain tracked in the roadmap.
+For logic-only changes, include test output and reproduction steps. Run `npm run check` locally to execute typecheck, tests, lint, build and browser tests. It reports every failed command and exits unsuccessfully if any fail. Lint treats warnings as failures, so new warnings must be resolved before delivery.

@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { CartProvider, useCart } from "@/contexts/CartContext";
+import { CartProvider } from "@/contexts/CartContext";
+import { useCart } from "@/contexts/cart-context";
 
 const product = {
   id: "peixes-1",

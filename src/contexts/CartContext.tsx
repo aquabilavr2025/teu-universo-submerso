@@ -1,34 +1,9 @@
-import React, { createContext, useContext, useState, useEffect, useCallback, useRef, ReactNode } from "react";
+import { CartContext, type CartItem, type CatalogProduct } from "@/contexts/cart-context";
+import { useState, useEffect, useCallback, useRef, type ReactNode } from "react";
 
 import { migrateCartIds } from "@/lib/migrateCartIds";
 import { cartTotalCents, restoreCartPrices } from "@/lib/cartPrices";
 import { formatPriceCents } from "@/lib/prices";
-
-export interface CartItem {
-  id: string;
-  name: string;
-  price: string;
-  priceCents: number | null;
-  image: string;
-  quantity: number;
-}
-
-type CatalogProduct = { id: string; name: string; category: string; priceCents: number | null };
-
-interface CartContextType {
-  items: CartItem[];
-  addItem: (item: Omit<CartItem, "quantity">) => void;
-  removeItem: (id: string) => void;
-  updateQuantity: (id: string, quantity: number) => void;
-  clearCart: () => void;
-  syncProducts: (products: CatalogProduct[]) => void;
-  totalItems: number;
-  totalCents: number | null;
-  isOpen: boolean;
-  setIsOpen: (open: boolean) => void;
-}
-
-const CartContext = createContext<CartContextType | undefined>(undefined);
 
 const CART_STORAGE_KEY = "aquabila-cart";
 
@@ -151,12 +126,4 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       {children}
     </CartContext.Provider>
   );
-};
-
-export const useCart = () => {
-  const context = useContext(CartContext);
-  if (!context) {
-    throw new Error("useCart must be used within a CartProvider");
-  }
-  return context;
 };

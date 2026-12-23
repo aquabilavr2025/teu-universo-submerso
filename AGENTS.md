@@ -30,5 +30,6 @@ Apply these instructions to every prompt in this repository.
 - For visible changes, capture before/after screenshots using fixture data. Store evidence locally and include it in the PR when available.
 - Include smartphone screenshots for visible changes.
 - Update relevant documentation and the roadmap. Keep engineering documentation in English and customer-facing text in Portuguese.
-- Commit and push the feature branch when requested. Use `docs/pr-template.md` for the PR description.
+- For every completed feature, commit and push its branch and open a draft PR using `docs/pr-template.md`. The owner reviews and merges. Wait for that merge before starting the next feature.
+- Include tests and their results, a Ponytail Review of the final diff, and evidence of the fix in each PR. Use fixture-based screenshots on desktop and smartphone when the change is visible. For logic-only changes, link tests and report their results.
 - Never claim a PR was opened or a check passed without verifying it.

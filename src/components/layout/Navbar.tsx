@@ -1,3 +1,4 @@
+import { CATEGORIES } from "@/lib/categories";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Fish, ShoppingCart, ChevronDown } from "lucide-react";
@@ -12,27 +13,12 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-const categoryLinks: {
-  href: string;
-  label: string;
-  children?: { href: string; label: string }[];
-}[] = [
-  { href: "/acessorios", label: "Acessórios" },
-  { href: "/alimentacao", label: "Alimentação" },
-  { href: "/alimentacao-congelada", label: "Alimentação Congelada" },
-  { href: "/aquarios", label: "Aquários" },
-  { href: "/aquecimento", label: "Aquecimento" },
-  { href: "/co2", label: "Co2" },
-  { href: "/condicionadores", label: "Condicionadores" },
-  { href: "/fertilizantes", label: "Fertilizantes" },
-  { href: "/iluminacao", label: "Iluminação" },
-  { href: "/filtragem", label: "Filtragem" },
-  { href: "/jix-sobo", label: "Jix/Sobo" },
-  { href: "/peixes", label: "Peixes" },
-  { href: "/plantas", label: "Plantas" },
-  { href: "/substratos", label: "Substratos" },
-  { href: "/testes-medicamentos", label: "Testes/Medicamentos" },
-  { href: "/troncos-rochas", label: "Troncos/Rochas" },
+const categoryLinks = [
+  CATEGORIES.acessorios, CATEGORIES.alimentacao, CATEGORIES["alimentacao-congelada"],
+  CATEGORIES.aquarios, CATEGORIES.aquecimento, CATEGORIES.co2, CATEGORIES.condicionadores,
+  CATEGORIES.fertilizantes, CATEGORIES.iluminacao, CATEGORIES.filtragem, CATEGORIES["jix-sobo"],
+  CATEGORIES.peixes, { path: "/plantas", label: "Plantas" }, CATEGORIES.substratos,
+  CATEGORIES["testes-medicamentos"], CATEGORIES["troncos-rochas"],
 ];
 
 const Navbar = () => {
@@ -71,7 +57,7 @@ const Navbar = () => {
               <DropdownMenuTrigger asChild>
                 <button
                   className={`px-4 py-2 rounded-lg font-body text-sm transition-smooth inline-flex items-center gap-1 ${
-                    categoryLinks.some((l) => location.pathname === l.href)
+                    categoryLinks.some((l) => location.pathname === l.path)
                       ? "bg-primary text-primary-foreground shadow-soft"
                       : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                   }`}
@@ -82,12 +68,12 @@ const Navbar = () => {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="center" className="w-56 bg-popover">
                 {categoryLinks.map((link) => (
-                  <div key={link.href}>
+                  <div key={link.path}>
                     <DropdownMenuItem asChild>
                       <Link
-                        to={link.href}
+                        to={link.path}
                         className={`w-full cursor-pointer ${
-                          location.pathname === link.href
+                          location.pathname === link.path
                             ? "bg-accent font-medium"
                             : ""
                         }`}
@@ -95,20 +81,6 @@ const Navbar = () => {
                         {link.label}
                       </Link>
                     </DropdownMenuItem>
-                    {link.children?.map((child) => (
-                      <DropdownMenuItem key={child.href} asChild>
-                        <Link
-                          to={child.href}
-                          className={`w-full cursor-pointer pl-7 text-muted-foreground ${
-                            location.pathname === child.href
-                              ? "bg-accent font-medium text-foreground"
-                              : ""
-                          }`}
-                        >
-                          {child.label}
-                        </Link>
-                      </DropdownMenuItem>
-                    ))}
                   </div>
                 ))}
               </DropdownMenuContent>
@@ -167,32 +139,18 @@ const Navbar = () => {
                 Início
               </Link>
               {categoryLinks.map((link) => (
-                <div key={link.href} className="flex flex-col gap-1">
+                <div key={link.path} className="flex flex-col gap-1">
                   <Link
-                    to={link.href}
+                    to={link.path}
                     onClick={() => setIsOpen(false)}
                     className={`px-4 py-3 rounded-lg font-body text-sm transition-smooth ${
-                      location.pathname === link.href
+                      location.pathname === link.path
                         ? "bg-primary text-primary-foreground"
                         : "text-muted-foreground hover:text-foreground hover:bg-secondary"
                     }`}
                   >
                     {link.label}
                   </Link>
-                  {link.children?.map((child) => (
-                    <Link
-                      key={child.href}
-                      to={child.href}
-                      onClick={() => setIsOpen(false)}
-                      className={`ml-4 px-4 py-2.5 rounded-lg font-body text-sm transition-smooth ${
-                        location.pathname === child.href
-                          ? "bg-primary text-primary-foreground"
-                          : "text-muted-foreground hover:text-foreground hover:bg-secondary"
-                      }`}
-                    >
-                      {child.label}
-                    </Link>
-                  ))}
                 </div>
               ))}
             </div>

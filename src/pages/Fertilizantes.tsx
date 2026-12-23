@@ -1,11 +1,10 @@
+import { CATEGORIES } from "@/lib/categories";
 import CategoryPageTemplate from "@/components/catalog/CategoryPageTemplate";
 
 const Fertilizantes = () => (
   <CategoryPageTemplate
-    sheet="fertilizantes"
-    title="Fertilizantes"
+    category={CATEGORIES["fertilizantes"]}
     subtitle="Nutre as tuas plantas com os nossos fertilizantes especializados."
-    href="/fertilizantes"
     emptyMessage="Nenhum fertilizante disponível de momento."
   />
 );

@@ -12,7 +12,7 @@ Each inventory tab contains these columns in order.
 | D | Description |
 | E | Stock flag, `1` for in stock and `0` for made to order |
 
-Stock is a flag, not a quantity. Only `1` means in stock and `0` means made to order. Missing or invalid flags are shown as “Encomende para confirmar a disponibilidade”. The homepage image tab, `Fotos Página Inicial`, uses a label and image URL instead. Tab names are case-sensitive. Category mappings live in the catalog and search code.
+Stock is a flag, not a quantity. Only `1` means in stock and `0` means made to order. Missing or invalid flags are shown as “Encomende para confirmar a disponibilidade”. The homepage image tab, `Fotos Página Inicial`, uses a label and image URL instead. Tab names are case-sensitive. Category mappings live in `src/lib/categories.ts` and `src/lib/plantCategories.ts`.
 
 CSV is exported directly to the browser. Do not put private information in these sheets.
 

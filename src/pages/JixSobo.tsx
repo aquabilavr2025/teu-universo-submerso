@@ -1,11 +1,10 @@
+import { CATEGORIES } from "@/lib/categories";
 import CategoryPageTemplate from "@/components/catalog/CategoryPageTemplate";
 
 const JixSobo = () => (
   <CategoryPageTemplate
-    sheet="Jix/Sobo"
-    title="Jix/Sobo"
+    category={CATEGORIES["jix-sobo"]}
     subtitle="Equipamento e acessórios das marcas Jix e Sobo, selecionados para o teu aquário."
-    href="/jix-sobo"
     emptyMessage="Nenhum produto Jix/Sobo disponível de momento."
   />
 );

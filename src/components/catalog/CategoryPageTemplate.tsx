@@ -1,3 +1,4 @@
+import type { CATEGORIES } from "@/lib/categories";
 import { ReactNode } from "react";
 import Layout from "@/components/layout/Layout";
 import PageHero from "@/components/ui/PageHero";
@@ -6,12 +7,8 @@ import CatalogBreadcrumbs, { Crumb } from "@/components/catalog/CatalogBreadcrum
 import { useGoogleSheet, type ProductItem } from "@/hooks/useGoogleSheet";
 
 export interface CategoryPageTemplateProps {
-  /** Exact Google Sheet tab name feeding this page. */
-  sheet: string;
-  title: string;
+  category: (typeof CATEGORIES)[keyof typeof CATEGORIES];
   subtitle?: string;
-  /** Canonical route of the page, used for breadcrumbs and product links. */
-  href: string;
   breadcrumbs?: Crumb[];
   emptyMessage?: string;
   /** Optional extra content rendered between the breadcrumbs and the grid. */
@@ -19,10 +16,8 @@ export interface CategoryPageTemplateProps {
 }
 
 const CategoryPageTemplate = ({
-  sheet,
-  title,
+  category: { sheet, label: title, path: href },
   subtitle,
-  href,
   breadcrumbs,
   emptyMessage = "Nenhum produto disponível de momento.",
   children,

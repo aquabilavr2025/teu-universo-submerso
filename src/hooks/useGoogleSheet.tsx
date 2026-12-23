@@ -3,31 +3,7 @@ import { parseInventory, SHEET_ID } from "@/lib/spreadsheet";
 import type { ProductItem } from "@/lib/spreadsheet";
 export type { ProductItem } from "@/lib/spreadsheet";
 
-// Sheet names exactly as they appear in Google Sheets (case-sensitive)
-const SHEET_NAMES: Record<string, string> = {
-  peixes: "peixes",
-  plantas: "plantas",
-  "plantas-vaso": "Plantas em Vaso",
-  "plantas-vitro": "Plantas in Vitro",
-  "plantas-clip": "Plantas em Clip",
-  alimentação: "alimentação",
-  condicionadores: "condicionadores",
-  fertilizantes: "fertilizantes",
-  iluminação: "Iluminação",
-  substratos: "substratos",
-  "Testes/Medicamentos": "Testes/Medicamentos",
-  "Aquários": "Aquários",
-  "Aquecimento": "Aquecimento",
-  "Acessórios": "Acessórios",
-  "Co2": "Co2",
-  "Alimentação Congelada": "Alimentação Congelada",
-  "Troncos/Rochas": "Troncos/Rochas",
-  "Filtragem": "Filtragem",
-  "Jix/Sobo": "Jix/Sobo",
-};
-
-const fetchSheetData = async (tabName: string): Promise<ProductItem[]> => {
-  const sheetName = SHEET_NAMES[tabName] || tabName;
+const fetchSheetData = async (sheetName: string): Promise<ProductItem[]> => {
   const timestamp = Date.now();
   
   const encodedSheetName = encodeURIComponent(sheetName);

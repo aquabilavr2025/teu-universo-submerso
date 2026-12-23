@@ -11,9 +11,9 @@ Work on one feature branch and PR at a time. Wait for the owner to merge the pre
 | 5 | Product page loading and recovery | Complete |
 | 6 | Shared spreadsheet parsing | Complete |
 | 7 | Stock consistency | Complete |
-| 8 | Search performance and partial failures | Ready for review |
-| 9 | Shared category definitions | Ready for review |
-| 10 | Empty UI and unused props | Pending |
+| 8 | Search performance and partial failures | Complete |
+| 9 | Shared category definitions | Complete |
+| 10 | Empty UI and unused props | Ready for review |
 | 11 | Dead code and dependencies | Pending |
 | 12 | Quality checks and delivery | Pending |
 | 13 | Full frontend and user experience review | Pending |

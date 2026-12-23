@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AquaBila | Estudos de design</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="review">
+    <label for="concept">Conceito</label>
+    <select id="concept">
+      <option value="1">1 · Refinamento</option>
+      <option value="2">2 · Galeria</option>
+      <option value="3">3 · Panorama</option>
+      <option value="4">4 · Revista</option>
+      <option value="5">5 · Coleção</option>
+    </select>
+    <span>Estudo local · Dados ilustrativos</span>
+  </header>
+  <nav class="nav" aria-label="Navegação principal">
+    <a class="brand" href="#inicio"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 12c4-7 11-7 16 0-5 7-12 7-16 0Zm16 0 3-4v8l-3-4Z"/><circle cx="8" cy="11" r="1"/></svg></span> AquaBila</a>
+    <div class="navlinks">
+      <a href="#inicio">Início</a>
+      <details>
+        <summary>Categorias</summary>
+        <div class="menu"><a href="#categorias">Vida aquática</a><a href="#categorias">Alimentação</a><a href="#categorias">Equipamento</a></div>
+      </details>
+    </div>
+    <div class="actions"><a href="#colecao">Pesquisar</a><a href="#colecao">Carrinho</a></div>
+    <details class="mobile-menu">
+      <summary>Menu</summary>
+      <div class="menu"><a href="#inicio">Início</a><a href="#categorias">Categorias</a><a href="#colecao">Coleção</a></div>
+    </details>
+  </nav>
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="overline">AquaBila · Aquariofilia</p>
+        <h1>O teu universo <em>submerso</em></h1>
+        <p class="intro">Explora peixes ornamentais, plantas naturais e tudo para o teu aquário.</p>
+        <div class="buttons"><a class="primary" href="#categorias">Explorar categorias <span aria-hidden="true">→</span></a><a class="secondary" href="#colecao">Ver coleção</a></div>
+      </div>
+      <div class="hero-image">
+        <img src="../../../src/assets/hero-aquarium.jpg" alt="Aquário com peixes e plantas">
+        <img class="detail-image" src="../../../src/assets/fish-betta.jpg" alt="">
+        <img class="detail-image" src="../../../src/assets/plants.jpg" alt="">
+      </div>
+    </section>
+    <section id="categorias" class="section">
+      <div class="section-heading"><div><p class="overline">Explorar</p><h2>Categorias</h2></div><p>Encontra o que procuras por área.</p></div>
+      <div class="categories">
+        <a href="#colecao"><img src="../../../src/assets/fish-betta.jpg" alt=""><span>Vida aquática <small>Peixes e plantas</small></span></a>
+        <a href="#colecao"><img src="../../../src/assets/food.jpg" alt=""><span>Alimentação <small>Alimentos e cuidados</small></span></a>
+        <a href="#colecao"><img src="../../../src/assets/equipment.jpg" alt=""><span>Equipamento <small>Iluminação e filtragem</small></span></a>
+      </div>
+    </section>
+    <section id="colecao" class="section collection">
+      <div class="section-heading"><div><p class="overline">Catálogo</p><h2>Seleção de produtos</h2></div></div>
+      <div class="products">
+        <article><img src="../../../src/assets/fish-betta.jpg" alt=""><div><small>Peixes</small><h3>Betta</h3><p>Preço sob consulta</p></div></article>
+        <article><img src="../../../src/assets/plants.jpg" alt=""><div><small>Plantas</small><h3>Plantas aquáticas</h3><p>Preço sob consulta</p></div></article>
+        <article><img src="../../../src/assets/equipment.jpg" alt=""><div><small>Equipamento</small><h3>Iluminação</h3><p>Preço sob consulta</p></div></article>
+        <article><img src="../../../src/assets/substrate.jpg" alt=""><div><small>Substratos</small><h3>Substrato</h3><p>Preço sob consulta</p></div></article>
+      </div>
+    </section>
+  </main>
+  <script>
+    const select = document.querySelector('#concept');
+    function showConcept() {
+      const value = new URLSearchParams(location.search).get('concept') || '1';
+      select.value = ['1','2','3','4','5'].includes(value) ? value : '1';
+      document.body.dataset.concept = select.value;
+    }
+    select.addEventListener('change', () => {
+      history.replaceState(null, '', '?concept=' + select.value);
+      showConcept();
+      window.scrollTo(0, 0);
+    });
+    document.querySelectorAll('details a').forEach(link => link.addEventListener('click', () => {
+      link.closest('details').open = false;
+    }));
+    showConcept();
+  </script>
+</body>
+</html>

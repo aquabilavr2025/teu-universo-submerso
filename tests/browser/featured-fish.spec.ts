@@ -13,6 +13,7 @@ test("distinguishes empty featured fish from a failed request and retries", asyn
   });
   await page.goto("/");
   await expect(page.getByText("Não há peixes em destaque de momento.")).toBeVisible();
+  await page.evaluate(() => localStorage.removeItem("aquabila-catalog-cache-v1"));
   state = "error";
   await page.reload();
   await expect(page.getByText("Não foi possível carregar os peixes em destaque.")).toBeVisible();

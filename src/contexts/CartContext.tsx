@@ -13,9 +13,11 @@ function refreshCart(previous: CartItem[], products: CatalogProduct[]): CartItem
   let changed = false;
   const refreshed = migrated.map((item) => {
     const product = byId.get(item.id);
-    if (!product || product.priceCents === item.priceCents) return item;
+    if (!product || (product.priceCents === item.priceCents && (product.stock === undefined || product.stock === item.stock) && (!product.sheet || product.sheet === item.sheet))) return item;
     changed = true;
-    return { ...item, priceCents: product.priceCents, price: formatPriceCents(product.priceCents) };
+    return { ...item, priceCents: product.priceCents, price: formatPriceCents(product.priceCents),
+      ...(product.stock !== undefined ? { stock: product.stock } : {}),
+      ...(product.sheet ? { sheet: product.sheet } : {}) };
   });
   return changed ? refreshed : migrated;
 }

@@ -1,47 +1,33 @@
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { parseInventory, SHEET_ID } from "@/lib/spreadsheet";
-import type { ProductItem } from "@/lib/spreadsheet";
+import { sheetOptions } from "@/lib/sheetInventory";
+import { FRESH_MS, MAX_CACHE_MS } from "@/lib/catalogCache";
 export type { ProductItem } from "@/lib/spreadsheet";
 
-const fetchSheetData = async (sheetName: string): Promise<ProductItem[]> => {
-  const timestamp = Date.now();
-  
-  const encodedSheetName = encodeURIComponent(sheetName);
-  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodedSheetName}&_t=${timestamp}`;
-  
-  const response = await fetch(url, {
-    cache: "no-store",
-    headers: {
-      "Cache-Control": "no-cache, no-store, must-revalidate",
-      "Pragma": "no-cache",
-    },
-  });
-  
-  if (!response.ok) {
-    console.error(`Failed to fetch sheet ${sheetName}: ${response.status}`);
-    throw new Error(`Failed to fetch spreadsheet data for ${sheetName}`);
-  }
-  
-  return parseInventory(await response.text(), sheetName);
-};
-
-export const useGoogleSheet = (tabName: string) => {
-  return useQuery({
-    queryKey: ["sheet-inventory", tabName],
-    queryFn: () => fetchSheetData(tabName),
-
-    // Consider the inventory fresh for 5 minutes.
-    staleTime: 5 * 60 * 1000,
-
-    // Keep inactive inventory in memory for 30 minutes.
-    gcTime: 30 * 60 * 1000,
-
-    // Do not reload when returning to the page.
-    refetchOnMount: false,
-
-    // Do not reload when returning to the browser tab.
-    refetchOnWindowFocus: false,
-
-    retry: 2,
-  });
-};
+export function useGoogleSheet(tabName: string, enabled = true) {
+  const query = useQuery({ ...sheetOptions(tabName), enabled });
+  const { refetch } = query;
+  const [, tick] = useState(0);
+  const updatedAt = query.dataUpdatedAt;
+  useEffect(() => {
+    if (!enabled || !updatedAt) return;
+    const remaining = updatedAt + FRESH_MS - Date.now();
+    if (remaining <= 0) return;
+    const timer = window.setTimeout(() => void refetch(), remaining);
+    return () => window.clearTimeout(timer);
+  }, [updatedAt, enabled, refetch]);
+  useEffect(() => {
+    if (!updatedAt) return;
+    const remaining = updatedAt + MAX_CACHE_MS - Date.now();
+    if (remaining <= 0) return;
+    const timer = window.setTimeout(() => {
+      tick(n => n + 1);
+      if (enabled) void refetch();
+    }, remaining);
+    return () => window.clearTimeout(timer);
+  }, [updatedAt, enabled, refetch]);
+  const expired = !!updatedAt && Date.now() - updatedAt >= MAX_CACHE_MS;
+  return { ...query, data: expired ? undefined : query.data,
+    isLoading: query.isLoading || (expired && query.isFetching),
+    isError: query.isError || (expired && !query.isFetching) };
+}

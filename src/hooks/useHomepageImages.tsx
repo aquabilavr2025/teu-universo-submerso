@@ -22,12 +22,11 @@ const IMAGE_LABELS = {
 
 export type ImageKey = typeof IMAGE_LABELS[keyof typeof IMAGE_LABELS];
 
-const fetchHomepageImages = async (): Promise<Record<ImageKey, string>> => {
+export const fetchHomepageImages = async (): Promise<Record<ImageKey, string>> => {
   const timestamp = Date.now();
   const encodedSheetName = encodeURIComponent(SHEET_NAME);
   const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodedSheetName}&_t=${timestamp}`;
   
-  console.log(`Fetching homepage images from: ${url}`);
   
   const response = await fetch(url, {
     cache: "no-store",
@@ -43,7 +42,6 @@ const fetchHomepageImages = async (): Promise<Record<ImageKey, string>> => {
   }
   
   const csvText = await response.text();
-  console.log("Raw homepage images CSV:", csvText.substring(0, 500));
   
   const rows = parseCSV(csvText);
   
@@ -71,22 +69,20 @@ const fetchHomepageImages = async (): Promise<Record<ImageKey, string>> => {
     
     if (imageKey) {
       images[imageKey] = convertDriveLink(imageUrl.trim(), 1200);
-      console.log(`Mapped ${label} -> ${imageKey}:`, images[imageKey]);
     }
   }
   
-  console.log("Final homepage images:", images);
   
   return images;
 };
 
-export const useHomepageImages = () => {
-  return useQuery({
+export const homepageImageOptions = {
     queryKey: ["homepage-images"],
     queryFn: fetchHomepageImages,
     staleTime: 1000 * 60 * 5, // 5 minutes cache for images
     gcTime: 1000 * 60 * 10,
-    refetchOnWindowFocus: true,
+    refetchOnWindowFocus: false,
     retry: 2,
-  });
 };
+
+export const useHomepageImages = () => useQuery(homepageImageOptions);

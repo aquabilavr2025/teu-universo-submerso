@@ -14,31 +14,17 @@ import StockBadge from "@/components/ui/StockBadge";
 import { useCart } from "@/contexts/cart-context";
 import { toast } from "sonner";
 import { parseDescriptionBullets } from "@/lib/utils";
-import { useProductCatalog } from "@/hooks/useProductSearch";
-import { isPermanentProductId } from "@/lib/productIdentity";
-import {
-  getProductCategory,
-  getProductPath,
-  findRouteProduct,
-} from "@/lib/productRoute";
+import { useRouteProduct } from "@/hooks/useRouteProduct";
+import { getProductPath } from "@/lib/productRoute";
 
 const Produto = () => {
   const { category, subcategory, id, slug } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
   const { addItem } = useCart();
-  const { data, isLoading, isError, isFetching, refetch } = useProductCatalog();
-  const products = data?.products ?? [];
   const routeCategory = [category, subcategory].filter(Boolean).join("/");
-  const categoryProducts = products.filter(
-    (item) => getProductCategory(item.categoryPath) === routeCategory,
-  );
-  const movedProducts = id && isPermanentProductId(id)
-    ? products.filter((item) => item.routeId === id)
-    : [];
-  const product = movedProducts.length === 1
-    ? movedProducts[0]
-    : findRouteProduct(categoryProducts, id, slug);
+  const { product, isLoading, isError, incomplete, stale, isFetching, refetch } =
+    useRouteProduct(routeCategory, id, slug);
 
   useEffect(() => {
     if (!product) return;
@@ -76,6 +62,8 @@ const Produto = () => {
       price: product.price,
       priceCents: product.priceCents,
       image: product.image,
+      sheet: product.sheet,
+      stock: product.stock,
     });
     toast.success(`${product.name} adicionado ao carrinho!`, { duration: 2000 });
   };
@@ -90,7 +78,7 @@ const Produto = () => {
     );
   }
 
-  if (!product && (isError || data?.failedCategories.length)) {
+  if (!product && (isError || incomplete)) {
     return (
       <Layout>
         <div className="container mx-auto px-4 py-24 text-center">
@@ -131,7 +119,7 @@ const Produto = () => {
   return (
     <Layout>
       <div className="container mx-auto px-4 py-12 max-w-6xl">
-        {isError && (
+        {stale && (
           <div role="alert" className="mb-4 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
             Não foi possível atualizar o catálogo. Os dados apresentados podem estar desatualizados.
             <Button variant="outline" className="min-h-11" disabled={isFetching} onClick={() => void refetch()}>

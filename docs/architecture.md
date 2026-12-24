@@ -33,3 +33,11 @@ The application uses only the UI components imported by its routes and shared co
 ## Hosting
 
 Vite produces static files in `dist`. Vercel rewrites routes to `index.html`. Google Sheets must be readable by the browser for live inventory to work.
+
+## Smart loading
+
+Routes load their page code on demand. On an idle, online connection without a data-saving or slow connection signal, the app preloads the homepage and fish page code and their sheet data. Category links and product cards preload on user intent. Product pages read their own sheet first and search the full catalog only when a product cannot be resolved there, including moved product IDs.
+
+Sheet inventory and homepage image links are stored locally after successful requests. Data is fresh for five minutes and may be displayed for up to 24 hours with a warning once stale. Storage failures leave the in-memory cache available. A failed refresh never verifies a price.
+
+Checkout fetches the relevant sheets without using the cache. The customer confirms the verified prices and stock before opening WhatsApp. If verification fails or a price or stock status is unknown, the customer can request a quote without a total. A changed cart or a confirmation older than one minute requires another check. The shop still confirms availability.

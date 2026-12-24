@@ -67,7 +67,7 @@ const parseOptionalPrice = (value: string): number | null => {
 };
 
 export const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
-  const { data, isLoading, isError, isFetching, refetch } = useProductCatalog(open);
+  const { data, isLoading, isError, isStale, isFetching, refetch } = useProductCatalog(open);
   const products = data?.products ?? EMPTY_PRODUCTS;
   const { addItem } = useCart();
   const navigate = useNavigate();
@@ -155,6 +155,8 @@ export const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
       price: product.price,
       priceCents: product.priceCents,
       image: product.image,
+      sheet: product.sheet,
+      stock: product.stock,
     });
   }, [addItem, onOpenChange]);
 
@@ -286,9 +288,10 @@ export const SearchDialog = ({ open, onOpenChange }: SearchDialogProps) => {
 
         <ScrollArea className="max-h-[60vh]">
           <div className="p-4">
-            {(isError || !!data?.failedCategories.length) && !isLoading && (
+            {(isError || (isStale && !!data) || !!data?.failedCategories.length) && !isLoading && (
               <div role="alert" className="mb-4 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-                <span>{data ? "Algumas categorias podem estar indisponíveis. Os resultados podem estar incompletos." : "Não foi possível carregar a pesquisa."}</span>
+                <span>{data?.failedCategories.length ? "Algumas categorias podem estar indisponíveis. Os resultados podem estar incompletos."
+                  : data ? "Os dados apresentados podem estar desatualizados." : "Não foi possível carregar a pesquisa."}</span>
                 <Button variant="outline" className="min-h-11" disabled={isFetching} onClick={() => void refetch()}>
                   {isFetching ? "A tentar novamente..." : "Tentar novamente"}
                 </Button>

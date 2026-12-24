@@ -1,6 +1,7 @@
 import type { CATEGORIES } from "@/lib/categories";
 import Layout from "@/components/layout/Layout";
 import PageHero from "@/components/ui/PageHero";
+import StaleNotice from "@/components/catalog/StaleNotice";
 import ProductGrid from "@/components/catalog/ProductGrid";
 import CatalogBreadcrumbs from "@/components/catalog/CatalogBreadcrumbs";
 import { useGoogleSheet, type ProductItem } from "@/hooks/useGoogleSheet";
@@ -16,7 +17,7 @@ const CategoryPageTemplate = ({
   subtitle,
   emptyMessage = "Nenhum produto disponível de momento.",
 }: CategoryPageTemplateProps) => {
-  const { data: inventory, isLoading, isError, refetch, isFetching } =
+  const { data: inventory, isLoading, isError, isStale, refetch, isFetching } =
     useGoogleSheet(sheet);
 
   const items: ProductItem[] = inventory ?? [];
@@ -29,10 +30,11 @@ const CategoryPageTemplate = ({
         <div className="container mx-auto px-4">
           <CatalogBreadcrumbs items={[{ label: title }]} />
 
+          {inventory && (isStale || isError) && <StaleNotice retry={() => void refetch()} fetching={isFetching} />}
           <ProductGrid
             items={items}
             isLoading={isLoading}
-            isError={isError}
+            isError={isError && !inventory}
             isFetching={isFetching && !isLoading}
             refetch={refetch}
             href={href}

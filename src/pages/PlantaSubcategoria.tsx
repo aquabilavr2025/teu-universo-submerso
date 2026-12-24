@@ -1,6 +1,7 @@
 import { Navigate, useParams } from "react-router-dom";
 import Layout from "@/components/layout/Layout";
 import PageHero from "@/components/ui/PageHero";
+import StaleNotice from "@/components/catalog/StaleNotice";
 import ProductGrid from "@/components/catalog/ProductGrid";
 import CatalogBreadcrumbs from "@/components/catalog/CatalogBreadcrumbs";
 import { useGoogleSheet } from "@/hooks/useGoogleSheet";
@@ -11,7 +12,7 @@ const PlantaSubcategoria = () => {
   const { slug } = useParams<{ slug: string }>();
   const subcategory = PLANT_SUBCATEGORIES.find((item) => item.slug === slug);
 
-  const { data: inventory, isLoading, isError, refetch, isFetching } =
+  const { data: inventory, isLoading, isError, isStale, refetch, isFetching } =
     useGoogleSheet(subcategory?.sheet ?? "Plantas em Vaso");
 
   if (!subcategory) {
@@ -50,10 +51,11 @@ const PlantaSubcategoria = () => {
             ))}
           </div>
 
+          {inventory && (isStale || isError) && <StaleNotice retry={() => void refetch()} fetching={isFetching} />}
           <ProductGrid
             items={inventory}
             isLoading={isLoading}
-            isError={isError}
+            isError={isError && !inventory}
             isFetching={isFetching && !isLoading}
             refetch={refetch}
             href={`/plantas/${subcategory.slug}`}

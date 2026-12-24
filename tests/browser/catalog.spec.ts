@@ -75,7 +75,8 @@ test("requests a quote without an incomplete total for an unknown price", async 
   await page.getByRole("button", { name: "Adicionar ao carrinho" }).click();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toContainText("A confirmar");
-  await dialog.getByRole("button", { name: "Pedir orçamento via WhatsApp" }).click();
+  await dialog.getByRole("button", { name: "Verificar encomenda" }).click();
+  await dialog.getByRole("button", { name: "Confirmar pedido de orçamento" }).click();
   const url = await page.locator("html").getAttribute("data-quote-url");
   const message = new URL(url!).searchParams.get("text")!;
   expect(message).toContain("Preço sob consulta");

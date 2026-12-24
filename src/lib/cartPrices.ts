@@ -17,6 +17,8 @@ export function restoreCartPrices(value: unknown): CartItem[] {
     }
     return [{
       id: item.id, name: item.name, image: typeof item.image === "string" ? item.image : "",
+      ...(typeof item.sheet === "string" ? { sheet: item.sheet } : {}),
+      ...(item.stock === 0 || item.stock === 1 || item.stock === null ? { stock: item.stock } : {}),
       quantity: item.quantity, priceCents: cents, price: formatPriceCents(cents),
     }];
   });

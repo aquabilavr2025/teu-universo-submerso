@@ -18,6 +18,7 @@ Work on one feature branch and PR at a time. Wait for the owner to merge the pre
 | 12 | Quality checks and delivery | Ready for review |
 | 13 | Full frontend and user experience review | Pending |
 | 14 | Smart loading and performance | Ready for review |
+| 15 | Website SEO improvements | Pending |
 
 Each PR includes tests, relevant documentation and validation evidence. Update this table as work lands. Split independently reviewable fixes when needed.
 
@@ -46,3 +47,15 @@ Measure current and proposed loading times on smartphone and desktop connections
 The owner approved five-minute freshness, a 24-hour stale viewing limit, fresh checkout validation with explicit confirmation, quote fallback, and selective preloading. The frontend review remains in draft at the owner's request. Smart loading proceeds from main independently of that draft.
 
 See [smart loading validation](smart-loading.md) for measurements and review evidence.
+
+## Website SEO improvements (PR 15)
+
+Audit the storefront's discoverability once the preceding feature is merged. Define and implement a reviewable SEO scope that covers:
+
+- Unique Portuguese page titles and descriptions for home, categories and products.
+- Canonical URLs and social sharing metadata for public pages.
+- A sitemap and robots directives appropriate for the deployed URL structure, including a strategy for dynamically loaded products.
+- Crawlable product and category links and valid structured data where accurate product information is available.
+- Tests for metadata, canonical URLs and indexability, including missing products and catalog failures.
+
+Validate generated output locally and document any hosting or Search Console steps for the owner. Do not deploy or change live data.

@@ -22,6 +22,11 @@ h1, h2, h3, p { margin: 0; }
 .mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: var(--blue); color: white; }
 .mark svg { width: 23px; }
 .navlinks a, summary, .actions a { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-size: .9rem; font-weight: 550; }
+.actions { gap: .5rem; }
+.actions a { justify-content: center; min-width: 44px; color: var(--ink); }
+.actions svg { width: 20px; height: 20px; }
+.search-action { gap: .65rem; padding: 0 .85rem; background: #f3f5f6; border: 1px solid var(--line); border-radius: 12px; }
+.search-action span { color: #48606e; }
 details { position: relative; }
 .menu { position: absolute; top: 100%; min-width: 190px; padding: .5rem 1rem; background: white; border: 1px solid var(--line); border-radius: 10px; }
 .menu a { display: flex; }
@@ -37,9 +42,11 @@ h1 em { font-style: normal; color: var(--blue); }
 .intro { font-size: clamp(1.05rem, 1.5vw, 1.35rem); max-width: 38ch; color: #334e5d; }
 .hero-copy > * + * { margin-top: 1.2rem; }
 .buttons { flex-wrap: wrap; gap: .7rem; }
-.buttons a { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 48px; padding: .65rem 1.3rem; border-radius: 8px; font-weight: 650; }
-.primary { background: var(--blue); color: white; }
-.secondary { border: 1px solid var(--blue); color: var(--blue); }
+.buttons a { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 56px; padding: .65rem 2rem; border-radius: 999px; font-size: 1.125rem; font-weight: 500; }
+.buttons .primary { background: hsl(195 80% 40%); color: white; }
+.buttons .secondary { border: 2px solid hsl(195 80% 40%); color: #006a86; }
+.buttons .primary:hover { background: #087a9a; }
+.buttons .secondary:hover { background: #006a86; color: white; }
 .section { padding: clamp(2rem, 5vw, 5rem) max(1rem, calc((100vw - 1320px)/2)); }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
 h2 { font-size: clamp(1.7rem, 3vw, 2.8rem); line-height: 1.15; letter-spacing: -.04em; }
@@ -73,8 +80,7 @@ small { display: block; font-size: .82rem; font-weight: 450; }
 [data-concept="3"] .hero-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #073348f5 0%, #073348bd 37%, #07334815 100%); }
 [data-concept="3"] .hero-copy { padding: 4rem max(1rem, calc((100vw - 1320px)/2)); color: white; }
 [data-concept="3"] h1 em, [data-concept="3"] .hero .overline, [data-concept="3"] .intro { color: #d9f4fc; }
-[data-concept="3"] .hero .secondary { color: white; border-color: white; }
-[data-concept="3"] .hero .primary { background: #e0f6ff; color: var(--deep); }
+[data-concept="3"] .hero .secondary:not(:hover), [data-concept="5"] .hero .secondary:not(:hover) { background: white; }
 [data-concept="4"] .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; padding: 3.5rem max(1rem, calc((100vw - 1200px)/2)); background: #f3f1e9; }
 [data-concept="4"] .hero-copy { border-top: 1px solid #8da7af; padding-top: 1.3rem; }
 [data-concept="4"] h1 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(2.8rem, 6vw, 6rem); }
@@ -88,8 +94,6 @@ small { display: block; font-size: .82rem; font-weight: 450; }
 [data-concept="5"] .hero-image .detail-image { display: block; min-height: 0; }
 [data-concept="5"] .hero-image img { min-height: 0; }
 [data-concept="5"] h1 em, [data-concept="5"] .hero .overline, [data-concept="5"] .intro { color: #c9eaf4; }
-[data-concept="5"] .hero .secondary { color: white; border-color: #b6dce9; }
-[data-concept="5"] .primary { background: #d8f2fc; color: var(--deep); }
 [data-concept="5"] .categories { grid-template-columns: 1.4fr 1fr 1fr; }
 @media (max-width: 700px) {
   .review { gap: .4rem; }
@@ -98,9 +102,11 @@ small { display: block; font-size: .82rem; font-weight: 450; }
   .navlinks { display: none; }
   .mobile-menu { display: block; }
   .mobile-menu .menu { right: 0; }
-  .actions a:first-child, .actions a:last-child { font-size: .75rem; }
   .actions { gap: .65rem; }
-  .actions a { font-size: .78rem; }
+  .search-action { padding: 0; background: transparent; border: 0; }
+  .search-action span { display: none; }
+  .buttons { gap: .65rem; }
+  .buttons a { padding: .65rem 1.25rem; font-size: 1rem; }
   .mark { width: 32px; height: 32px; }
   .brand { font-size: 1.05rem; }
   [data-concept] .hero { grid-template-columns: 1fr; min-height: 0; gap: 0; padding: 0; }

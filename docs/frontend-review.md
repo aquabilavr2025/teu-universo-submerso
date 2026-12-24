@@ -4,7 +4,7 @@
 
 The owner selected the current blue aquatic identity, an aquarium led homepage, experienced hobbyists as the primary audience, and an approachable experience for beginners. The visual direction is a premium aquarium boutique with grouped navigation, prominent homepage photography and compact catalog cards.
 
-The concepts are local studies with illustrative content. No production redesign has been selected or implemented.
+The concepts are local studies with illustrative content. No production redesign has been selected or implemented. The hero buttons retain the live site's labels and filled blue and outlined styles.
 
 ## Local concepts
 
@@ -45,6 +45,20 @@ The findings above combine source inspection with local homepage and prototype s
 ## Decision
 
 Select a concept and identify any elements to combine before implementing production UI changes. Record the owner's choices here as the review progresses.
+
+## Small improvements for phones
+
+The [live homepage](https://aquabila.vercel.app/) uses “Explorar Peixes” as the filled action and “Ver Plantas” as the outlined action. Keep those labels and their visual hierarchy.
+
+Proposed refinements for owner selection
+
+- Keep both actions within easy reach and allow them to wrap on very narrow screens.
+- Group the mobile menu and keep it scrollable within the screen.
+- Bring category links closer to the first viewport by reducing the homepage introduction and vertical spacing.
+- Show clear stock and price information on compact cards, with large touch targets.
+- Respect reduced motion and let visitors pause the featured carousel.
+
+These are proposals for the production interface. The studies demonstrate the button styles and layout choices.
 
 ## Local validation
 

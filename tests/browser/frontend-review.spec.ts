@@ -9,6 +9,8 @@ test("compares the five local design concepts", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "O teu universo submerso" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Categorias" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Seleção de produtos" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Explorar Peixes" })).toHaveAttribute("href", "/peixes");
+    await expect(page.getByRole("link", { name: "Ver Plantas" })).toHaveAttribute("href", "/plantas");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   }
 });

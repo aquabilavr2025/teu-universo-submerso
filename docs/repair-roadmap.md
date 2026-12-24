@@ -15,8 +15,8 @@ Work on one feature branch and PR at a time. Wait for the owner to merge the pre
 | 9 | Shared category definitions | Complete |
 | 10 | Empty UI and unused props | Complete |
 | 11 | Dead code and dependencies | Complete |
-| 12 | Quality checks and delivery | Ready for review |
-| 13 | Full frontend and user experience review | Pending |
+| 12 | Quality checks and delivery | Complete |
+| 13 | Full frontend and user experience review | Ready for review |
 | 14 | Smart loading and performance | Pending |
 
 Each PR includes tests, relevant documentation and validation evidence. Update this table as work lands. Split independently reviewable fixes when needed.

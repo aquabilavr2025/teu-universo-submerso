@@ -1,3 +1,4 @@
+import { preloadProduct } from "@/lib/preload";
 import StockBadge from "@/components/ui/StockBadge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link, useLocation } from "react-router-dom";
@@ -62,6 +63,9 @@ const ProductCard = ({
   return (
     <Link
       to={getProductPath(href, routeId, name)}
+      onPointerEnter={() => preloadProduct(image)}
+      onTouchStart={() => preloadProduct(image)}
+      onFocus={() => preloadProduct(image)}
       state={{ from: currentPage }}
       className="block h-full"
     >

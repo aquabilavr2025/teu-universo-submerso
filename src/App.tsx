@@ -13,42 +13,39 @@ import {
 } from "@tanstack/react-query";
 
 import { CartProvider } from "@/contexts/CartContext";
-import { useCart } from "@/contexts/cart-context";
-import { useAllProducts } from "@/hooks/useProductSearch";
+import { sheetOptions } from "@/lib/sheetInventory";
+import { useQueryClient } from "@tanstack/react-query";
+import { isSlowConnection, restoreCatalogCache, persistCatalogCache } from "@/lib/catalogCache";
+import { homepageImageOptions } from "@/hooks/useHomepageImages";
 import { useEffect } from "react";
 import CartDrawer from "@/components/cart/CartDrawer";
 
-import Index from "./pages/Index";
-import Peixes from "./pages/Peixes";
-import Plantas from "./pages/Plantas";
-import Alimentacao from "./pages/Alimentacao";
-import Condicionadores from "./pages/Condicionadores";
-import Fertilizantes from "./pages/Fertilizantes";
-import Iluminacao from "./pages/Iluminacao";
-import Substratos from "./pages/Substratos";
-import TestesMedicamentos from "./pages/TestesMedicamentos";
-import Aquarios from "./pages/Aquarios";
-import Aquecimento from "./pages/Aquecimento";
-import Acessorios from "./pages/Acessorios";
-import Co2 from "./pages/Co2";
-import AlimentacaoCongelada from "./pages/AlimentacaoCongelada";
-import TroncosRochas from "./pages/TroncosRochas";
-import Filtragem from "./pages/Filtragem";
-import JixSobo from "./pages/JixSobo";
-import PlantaSubcategoria from "./pages/PlantaSubcategoria";
-import Produto from "./pages/Produto";
-import TermosLegais from "./pages/TermosLegais";
-import EnviosDevolucoes from "./pages/EnviosDevolucoes";
-import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
+try {
+  restoreCatalogCache(queryClient, localStorage);
+  persistCatalogCache(queryClient, localStorage);
+} catch {
+  // Storage may be disabled.
+}
 
 const AppShell = () => {
-  const { items, syncProducts } = useCart();
-  const { data: products } = useAllProducts(items.length > 0);
+  const client = useQueryClient();
   useEffect(() => {
-    if (products) syncProducts(products);
-  }, [items, products, syncProducts]);
+    if (isSlowConnection() || !navigator.onLine) return;
+    const preload = () => {
+      void import("./pages/Index");
+      void import("./pages/Peixes");
+      void client.prefetchQuery(homepageImageOptions);
+      void client.prefetchQuery(sheetOptions("peixes"));
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(preload, { timeout: 3000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(preload, 1500);
+    return () => window.clearTimeout(id);
+  }, [client]);
 
   return (
     <>
@@ -67,91 +64,91 @@ const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <Index />,
+        lazy: async () => ({ Component: (await import("./pages/Index")).default }),
       },
       {
         path: "peixes",
-        element: <Peixes />,
+        lazy: async () => ({ Component: (await import("./pages/Peixes")).default }),
       },
       {
         path: "plantas",
-        element: <Plantas />,
+        lazy: async () => ({ Component: (await import("./pages/Plantas")).default }),
       },
       {
         path: "plantas/:slug",
-        element: <PlantaSubcategoria />,
+        lazy: async () => ({ Component: (await import("./pages/PlantaSubcategoria")).default }),
       },
       {
         path: "filtragem",
-        element: <Filtragem />,
+        lazy: async () => ({ Component: (await import("./pages/Filtragem")).default }),
       },
       {
         path: "jix-sobo",
-        element: <JixSobo />,
+        lazy: async () => ({ Component: (await import("./pages/JixSobo")).default }),
       },
       {
         path: "alimentacao",
-        element: <Alimentacao />,
+        lazy: async () => ({ Component: (await import("./pages/Alimentacao")).default }),
       },
       {
         path: "condicionadores",
-        element: <Condicionadores />,
+        lazy: async () => ({ Component: (await import("./pages/Condicionadores")).default }),
       },
       {
         path: "fertilizantes",
-        element: <Fertilizantes />,
+        lazy: async () => ({ Component: (await import("./pages/Fertilizantes")).default }),
       },
       {
         path: "iluminacao",
-        element: <Iluminacao />,
+        lazy: async () => ({ Component: (await import("./pages/Iluminacao")).default }),
       },
       {
         path: "substratos",
-        element: <Substratos />,
+        lazy: async () => ({ Component: (await import("./pages/Substratos")).default }),
       },
       {
         path: "testes-medicamentos",
-        element: <TestesMedicamentos />,
+        lazy: async () => ({ Component: (await import("./pages/TestesMedicamentos")).default }),
       },
       {
         path: "aquarios",
-        element: <Aquarios />,
+        lazy: async () => ({ Component: (await import("./pages/Aquarios")).default }),
       },
       {
         path: "aquecimento",
-        element: <Aquecimento />,
+        lazy: async () => ({ Component: (await import("./pages/Aquecimento")).default }),
       },
       {
         path: "acessorios",
-        element: <Acessorios />,
+        lazy: async () => ({ Component: (await import("./pages/Acessorios")).default }),
       },
       {
         path: "co2",
-        element: <Co2 />,
+        lazy: async () => ({ Component: (await import("./pages/Co2")).default }),
       },
       {
         path: "alimentacao-congelada",
-        element: <AlimentacaoCongelada />,
+        lazy: async () => ({ Component: (await import("./pages/AlimentacaoCongelada")).default }),
       },
       {
         path: "troncos-rochas",
-        element: <TroncosRochas />,
+        lazy: async () => ({ Component: (await import("./pages/TroncosRochas")).default }),
       },
       {
         path: ":category/:subcategory?/:id/:slug",
-        element: <Produto />,
+        lazy: async () => ({ Component: (await import("./pages/Produto")).default }),
       },
       {
         path: "termos-legais",
-        element: <TermosLegais />,
+        lazy: async () => ({ Component: (await import("./pages/TermosLegais")).default }),
       },
       {
         path: "envios-devolucoes",
-        element: <EnviosDevolucoes />,
+        lazy: async () => ({ Component: (await import("./pages/EnviosDevolucoes")).default }),
       },
       {
         path: "*",
-        element: <NotFound />,
+        lazy: async () => ({ Component: (await import("./pages/NotFound")).default }),
       },
     ],
   },

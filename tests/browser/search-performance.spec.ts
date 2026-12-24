@@ -15,7 +15,7 @@ test("loads the global catalog only when search opens", async ({ page }, testInf
   await page.goto("/peixes");
   await expect(page.getByRole("link", { name: /Neon/ })).toBeVisible();
   await page.waitForLoadState("networkidle");
-  expect([...sheets]).toEqual(["peixes"]);
+  expect([...sheets].filter(sheet => sheet !== "Fotos Página Inicial")).toEqual(["peixes"]);
   await page.getByRole("button", { name: /Pesquisar produtos/ }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByPlaceholder("Pesquisar produtos...").fill("Neon");

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import Layout from "@/components/layout/Layout";
 import FeaturedFishCarousel from "@/components/home/FeaturedFishCarousel";
 import { Skeleton } from "@/components/ui/skeleton";
+import StaleNotice from "@/components/catalog/StaleNotice";
 import { useGoogleSheet } from "@/hooks/useGoogleSheet";
 import { useHomepageImages } from "@/hooks/useHomepageImages";
 
@@ -17,7 +18,7 @@ import waterCareImageFallback from "@/assets/water-care.jpg";
 import substrateImageFallback from "@/assets/substrate.jpg";
 
 const Index = () => {
-  const { data: fishData, isLoading: isFishLoading, isError: isFishError, refetch: refetchFish } = useGoogleSheet("peixes");
+  const { data: fishData, isLoading: isFishLoading, isError: isFishError, isStale: fishStale, isFetching: fishFetching, refetch: refetchFish } = useGoogleSheet("peixes");
   const { data: homepageImages, isLoading: isImagesLoading } = useHomepageImages();
 
   // Use dynamic images with fallbacks
@@ -110,6 +111,7 @@ const Index = () => {
                 ) : (
                   <img
                     src={category.image}
+                    loading="lazy"
                     alt={category.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-smooth duration-500"
                   />
@@ -152,6 +154,7 @@ const Index = () => {
             </Button>
           </div>
 
+          {fishData && (fishStale || isFishError) && <StaleNotice retry={() => void refetchFish()} fetching={fishFetching} />}
           <FeaturedFishCarousel fish={fishData || []} isLoading={isFishLoading} isError={isFishError} onRetry={refetchFish} />
         </div>
       </section>
@@ -166,6 +169,7 @@ const Index = () => {
               ) : (
                 <img
                   src={aboutImage}
+                  loading="lazy"
                   alt="Mundo aquático"
                   className="rounded-3xl shadow-card w-full"
                 />
@@ -220,7 +224,7 @@ const Index = () => {
               {isImagesLoading ? (
                 <Skeleton className="w-full h-full" />
               ) : (
-                <img src={foodImage} alt="Alimentação" className="w-full h-full object-cover group-hover:scale-105 transition-smooth duration-500" />
+                <img loading="lazy" src={foodImage} alt="Alimentação" className="w-full h-full object-cover group-hover:scale-105 transition-smooth duration-500" />
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 to-transparent" />
               <div className="absolute bottom-8 left-8">
@@ -232,7 +236,7 @@ const Index = () => {
               {isImagesLoading ? (
                 <Skeleton className="w-full h-full" />
               ) : (
-                <img src={equipmentImage} alt="Iluminação" className="w-full h-full object-cover group-hover:scale-105 transition-smooth duration-500" />
+                <img loading="lazy" src={equipmentImage} alt="Iluminação" className="w-full h-full object-cover group-hover:scale-105 transition-smooth duration-500" />
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 to-transparent" />
               <div className="absolute bottom-8 left-8">

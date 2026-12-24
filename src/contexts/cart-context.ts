@@ -7,9 +7,11 @@ export interface CartItem {
   priceCents: number | null;
   image: string;
   quantity: number;
+  sheet?: string;
+  stock?: number | null;
 }
 
-export type CatalogProduct = { id: string; name: string; category: string; priceCents: number | null };
+export type CatalogProduct = { id: string; name: string; category: string; priceCents: number | null; stock?: number | null; sheet?: string };
 
 export interface CartContextType {
   items: CartItem[];

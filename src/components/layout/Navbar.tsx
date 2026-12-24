@@ -1,3 +1,5 @@
+import { useQueryClient } from "@tanstack/react-query";
+import { preloadCategory } from "@/lib/preload";
 import { CATEGORIES } from "@/lib/categories";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
@@ -22,6 +24,7 @@ const categoryLinks = [
 ];
 
 const Navbar = () => {
+  const client = useQueryClient();
   const [isOpen, setIsOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
@@ -72,6 +75,9 @@ const Navbar = () => {
                     <DropdownMenuItem asChild>
                       <Link
                         to={link.path}
+                    onTouchStart={() => preloadCategory(client, link.path)}
+                        onPointerEnter={() => preloadCategory(client, link.path)}
+                        onFocus={() => preloadCategory(client, link.path)}
                         className={`w-full cursor-pointer ${
                           location.pathname === link.path
                             ? "bg-accent font-medium"
@@ -142,6 +148,7 @@ const Navbar = () => {
                 <div key={link.path} className="flex flex-col gap-1">
                   <Link
                     to={link.path}
+                    onTouchStart={() => preloadCategory(client, link.path)}
                     onClick={() => setIsOpen(false)}
                     className={`px-4 py-3 rounded-lg font-body text-sm transition-smooth ${
                       location.pathname === link.path

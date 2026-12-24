@@ -17,7 +17,7 @@ Work on one feature branch and PR at a time. Wait for the owner to merge the pre
 | 11 | Dead code and dependencies | Complete |
 | 12 | Quality checks and delivery | Ready for review |
 | 13 | Full frontend and user experience review | Pending |
-| 14 | Smart loading and performance | Pending |
+| 14 | Smart loading and performance | Ready for review |
 
 Each PR includes tests, relevant documentation and validation evidence. Update this table as work lands. Split independently reviewable fixes when needed.
 
@@ -42,3 +42,7 @@ Create five distinct local visual prototypes and capture smartphone and desktop 
 Brainstorm this together after the earlier repairs. Explore time-limited catalog caching across reloads, background refresh, lazy page and image loading, selective prefetching, and clear offline or stale-data messages. Consider how to refresh prices and availability before ordering.
 
 Measure current and proposed loading times on smartphone and desktop connections. Agree on the design and scope before implementation.
+
+The owner approved five-minute freshness, a 24-hour stale viewing limit, fresh checkout validation with explicit confirmation, quote fallback, and selective preloading. The frontend review remains in draft at the owner's request. Smart loading proceeds from main independently of that draft.
+
+See [smart loading validation](smart-loading.md) for measurements and review evidence.

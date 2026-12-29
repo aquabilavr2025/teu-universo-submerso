@@ -21,6 +21,9 @@ Work on one feature branch and PR at a time. Wait for the owner to merge the pre
 | 15 | Website SEO improvements | Pending |
 | 16 | Database migration, including product measurement units | Backlog |
 | 17 | Inventory backoffice for database management | Backlog |
+| 18 | New arrivals and promotions pop-up | Backlog |
+| 19 | Payment implementation | Backlog |
+| 20 | Content based on solaqua.net | Backlog — owner input needed |
 
 Each PR includes tests, relevant documentation and validation evidence. Update this table as work lands. Split independently reviewable fixes when needed.
 
@@ -80,3 +83,9 @@ Plan an authenticated backoffice alongside the database migration so the owner c
 - Make forms usable on smartphones and desktops. Test access control, validation, saving and storefront updates using local data.
 
 Agree on staff access, change history and recovery requirements before implementation. Keep live data changes and deployment under the owner's control.
+
+## Future feature ideas
+
+- PR 18 — Add a pop-up to highlight new arrivals and promotions.
+- PR 19 — Implement payments. Payment methods and checkout scope remain to be defined.
+- PR 20 — Explore content based on solaqua.net. Ask the owner for input on the intended content and scope before planning implementation.

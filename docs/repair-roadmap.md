@@ -19,6 +19,8 @@ Work on one feature branch and PR at a time. Wait for the owner to merge the pre
 | 13 | Full frontend and user experience review | Pending |
 | 14 | Smart loading and performance | Ready for review |
 | 15 | Website SEO improvements | Pending |
+| 16 | Database migration, including product measurement units | Backlog |
+| 17 | Inventory backoffice for database management | Backlog |
 
 Each PR includes tests, relevant documentation and validation evidence. Update this table as work lands. Split independently reviewable fixes when needed.
 
@@ -59,3 +61,22 @@ Audit the storefront's discoverability once the preceding feature is merged. Def
 - Tests for metadata, canonical URLs and indexability, including missing products and catalog failures.
 
 Validate generated output locally and document any hosting or Search Console steps for the owner. Do not deploy or change live data.
+
+## Database migration and measurement units (PR 16)
+
+Plan the move from Google Sheets to a database. Choose the database and migration approach with the owner before implementation. Preserve permanent product IDs and provide a validation and rollback plan.
+
+Include a sale unit for each product, such as individual units, kilograms or litres. Store the price with its corresponding unit. Confirm the supported units and quantity precision with the owner. Define how to handle missing or invalid units in existing data without guessing from product names.
+
+Update the storefront, cart, totals and WhatsApp orders to show the price basis and support fractional quantities where appropriate. Test existing products and saved carts, unit changes and rounding. Validate the migrated data locally before the owner performs any live migration.
+
+## Inventory backoffice (PR 17)
+
+Plan an authenticated backoffice alongside the database migration so the owner can manage product information without editing database records directly.
+
+- Provide a searchable product list and forms to create and edit names, categories, descriptions, images, prices, sale units and availability.
+- Keep permanent product IDs stable. Validate required fields, prices and units before saving and show clear Portuguese feedback.
+- Restrict access to authorized staff and enforce permissions on the server. Include a way to review changes and recover from accidental edits.
+- Make forms usable on smartphones and desktops. Test access control, validation, saving and storefront updates using local data.
+
+Agree on staff access, change history and recovery requirements before implementation. Keep live data changes and deployment under the owner's control.

@@ -24,6 +24,7 @@ Work on one feature branch and PR at a time. Wait for the owner to merge the pre
 | 18 | New arrivals and promotions pop-up | Backlog |
 | 19 | Payment implementation | Backlog |
 | 20 | Content based on solaqua.net | Backlog — owner input needed |
+| 21 | Customer sign-in (Iniciar sessão) | Backlog |
 
 Each PR includes tests, relevant documentation and validation evidence. Update this table as work lands. Split independently reviewable fixes when needed.
 
@@ -89,3 +90,4 @@ Agree on staff access, change history and recovery requirements before implement
 - PR 18 — Add a pop-up to highlight new arrivals and promotions.
 - PR 19 — Implement payments. Payment methods and checkout scope remain to be defined.
 - PR 20 — Explore content based on solaqua.net. Ask the owner for input on the intended content and scope before planning implementation.
+- PR 21 — Add customer sign-in. Agree on the authentication method and account features with the owner before implementation.
